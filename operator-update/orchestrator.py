@@ -271,7 +271,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           { echo "@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE"; echo; cat operator-evidence/DIGEST.md 2>/dev/null; echo; cat operator-evidence/STATUS.json; echo; for f in $(ls -t operator-evidence/*-MILESTONE-REPORT.md operator-evidence/*-FEEDER-DECISION.md operator-evidence/*-FEATURE-STATUS.md operator-evidence/*-DECISION-NEEDED.md 2>/dev/null | head -4); do echo "===== $f ====="; head -c 6000 "$f"; echo; done; } > /tmp/body.md
-          recent=$(gh issue list --search "Sightline bridge evidence in:title author:app/github-actions" --limit 1 --json createdAt --jq ".[0].createdAt // empty"); now=$(date -u +%s); then=$(date -u -d "$recent" +%s 2>/dev/null || echo 0); if [ $((now-then)) -lt 3000 ]; then echo "evidence issue deduped (last <50m)"; else gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md --assignee michael3043-cpu; fi
+          head -c 60000 /tmp/body.md > /tmp/body2.md && mv /tmp/body2.md /tmp/body.md; recent=$(gh issue list --search "Sightline bridge evidence in:title" --limit 1 --json createdAt --jq ".[0].createdAt // empty"); now=$(date -u +%s); then=$(date -u -d "$recent" +%s 2>/dev/null || echo 0); if [ $((now-then)) -lt 3000 ]; then echo "evidence issue deduped (last <50m)"; else gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md --assignee michael3043-cpu; fi
 """
         if not p.exists() or p.read_text(encoding="utf-8")!=content:
             p.write_text(content,encoding="utf-8"); log("BRIDGE evidence workflow written")
@@ -319,7 +319,7 @@ def email_evidence():
                 last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
                 if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
             except Exception: pass
-        # Lane A v51: NO issue creation here. Owner-created issues never
+        # Lane A v52: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -864,8 +864,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v51 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v51 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v52 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v52 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
