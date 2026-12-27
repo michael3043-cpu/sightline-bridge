@@ -1,11 +1,11 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T11:12:54
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T11:26:37
 
 ===== STATUS.json =====
 {
   "operator": "v48",
-  "state": "polling",
-  "detail": "",
-  "ts": "2026-12-27T11:12:54",
+  "state": "self-updated",
+  "detail": "v56",
+  "ts": "2026-12-27T11:18:56",
   "tasks_completed_total": 103,
   "packs_waiting": [],
   "packs_done": [
@@ -253,104 +253,25 @@ Evidence sources: `bridge-evidence-iter8.json`, `bridge-evidence-m1-scan.json`
 ===== DECISION-NEEDED.md =====
 # Parked (non-blocking)
 
-Parked/incomplete: ['fl25-backend-null-provenance-test-main', 'fl25-backend-feeder-mapping-consistency-test']
+Parked/incomplete: ['1i-1-provenance-chain-test', '1i-3-feeder-schema-consistency', '1i-4-data-safety-validation-test']
 Operator continues to near-complete. Only spending/credentials/live money/signing/merge park.
 
 ===== PHASE-REPORT.md =====
-# LEAD GEN 40: finish-line tests, frontend, feeder consistency report
+# CAMPAIGN 1I: backend tests, frontend import UI, feeder consistency report
 
-Goal: Near-complete directive: verify compile/tests, fill feeder shortlist, update feature status from evidence. No spending/credentials/live money/signing/merge.
+Goal: Add verifiable backend tests for provenance integrity and data-safety validation, extend the frontend panel with a JSON import loader and completeness indicator, and write a feeder shortlist schema-consistency test. All additive, no M1 evidence packs, no human gates crossed.
 
-- lead40-cargo-check: PASS - authored deterministic task; model judge/repair bypassed
-- lead40-cargo-test: FAIL_STOP - authored deterministic task; model judge/repair bypassed
+- 1i-1-provenance-chain-test: STOPPED after iterations - needs review. History: [{'iteration': 1, 'error': "invalid task: python step forbidden tokens ['os.', 'open(']", 'failure_class': 'invalid_task'}, {'iteration': 2, 'error': "invalid task: ['git', 'show', 'HEAD:src-tauri/src/lib.rs']", 'failure_class': 'unknown'}, {'iteration': 3, 'error': "invalid task: ['git', 'ls-files', '*.rs']", 'failure_class': 'unknown'}, {'iteration': 4, 'verdict': 'FAIL_REPAIRABLE', 'reason': 'Structured step failure in evidence.', 'failure_class': 'unknown'}]
+- 1i-1-provenance-chain-test: PARKED (not marked complete)
+- 1i-2-frontend-import-loader: PASS - All structured steps passed.
+- 1i-3-feeder-schema-consistency: STOPPED after iterations - needs review. History: [{'iteration': 1, 'verdict': 'FAIL_REPAIRABLE', 'reason': 'Structured step failure in evidence.', 'failure_class': 'unknown'}, {'iteration': 2, 'error': "invalid task: python step forbidden tokens ['open(']", 'failure_class': 'invalid_task'}, {'iteration': 3, 'error': 'invalid task: target file does not exist in repo: src-tauri/tests/feeder_shortlist_test.rs', 'failure_class': 'unknown'}, {'iteration': 4, 'verdict': 'FAIL_REPAIRABLE', 'reason': 'Structured step failure in evidence.', 'failure_class': 'unknown'}]
+- 1i-3-feeder-schema-consistency: PARKED (not marked complete)
+- 1i-4-data-safety-validation-test: STOPPED after iterations - needs review. History: [{'iteration': 1, 'error': 'invalid task: target file does not exist in repo: src-tauri/tests/provenance_safety.rs', 'failure_class': 'unknown'}, {'iteration': 2, 'error': 'invalid task: target file does not exist in repo: src-tauri/src/provenance_safety.rs', 'failure_class': 'unknown'}, {'iteration': 3, 'error': "invalid task: python step forbidden tokens ['open(']", 'failure_class': 'invalid_task'}, {'iteration': 4, 'verdict': 'FAIL_REPAIRABLE', 'reason': 'Structured step failure in evidence.', 'failure_class': 'unknown'}]
+- 1i-4-data-safety-validation-test: PARKED (not marked complete)
+- 1i-5-frontend-completeness-indicator: PASS - All structured steps passed.
 
-STOPPED: needs human decision. See evidence in outbox.
+Phase queue complete. Human gates remaining: merge to main, release build and signing, live money
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T09:36:26 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:36:26 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:38:27 BRIDGE git pull Already up to date.
-2026-12-27T09:38:27 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:38:27 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:38:27 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:40:27 BRIDGE git pull Already up to date.
-2026-12-27T09:40:27 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:40:27 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:40:27 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:42:28 BRIDGE git pull Already up to date.
-2026-12-27T09:42:28 BRIDGE digest written for bot workflow issue
-2026-12-27T09:42:28 BRIDGE evidence digest written (bot workflow will issue+assign)
-2026-12-27T09:42:28 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:42:28 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:44:28 BRIDGE git pull Already up to date.
-2026-12-27T09:44:28 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:44:28 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:44:28 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:46:29 BRIDGE git pull Already up to date.
-2026-12-27T09:46:29 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:46:29 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:46:29 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:48:29 BRIDGE git pull Already up to date.
-2026-12-27T09:48:29 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:48:29 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:48:29 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:50:30 BRIDGE git pull Already up to date.
-2026-12-27T09:50:30 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:50:30 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:50:30 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:52:30 BRIDGE git pull Already up to date.
-2026-12-27T09:52:30 BRIDGE digest written for bot workflow issue
-2026-12-27T09:52:30 BRIDGE evidence digest written (bot workflow will issue+assign)
-2026-12-27T09:52:30 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:52:30 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:54:31 BRIDGE git pull Already up to date.
-2026-12-27T09:54:31 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:54:31 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:54:31 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:56:32 BRIDGE git pull Already up to date.
-2026-12-27T09:56:32 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:56:32 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:56:32 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T09:58:32 BRIDGE git pull Already up to date.
-2026-12-27T09:58:32 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T09:58:32 LEAD generation cap reached, idling for XO audit
-2026-12-27T09:58:32 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:00:33 BRIDGE git pull Already up to date.
-2026-12-27T10:00:33 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:00:33 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:00:33 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:02:33 BRIDGE git pull Already up to date.
-2026-12-27T10:02:33 BRIDGE digest written for bot workflow issue
-2026-12-27T10:02:33 BRIDGE evidence digest written (bot workflow will issue+assign)
-2026-12-27T10:02:33 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:02:33 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:04:34 BRIDGE git pull Already up to date.
-2026-12-27T10:04:34 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:04:34 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:04:34 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:06:34 BRIDGE git pull Already up to date.
-2026-12-27T10:06:34 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:06:34 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:06:34 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:08:35 BRIDGE git pull Already up to date.
-2026-12-27T10:08:35 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:08:35 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:08:35 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:10:35 BRIDGE git pull Already up to date.
-2026-12-27T10:10:35 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:10:35 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:10:35 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:12:36 BRIDGE git pull Already up to date.
-2026-12-27T10:12:36 BRIDGE digest written for bot workflow issue
-2026-12-27T10:12:36 BRIDGE evidence digest written (bot workflow will issue+assign)
-2026-12-27T10:12:36 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:12:36 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:14:37 BRIDGE git pull Already up to date.
-2026-12-27T10:14:37 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:14:37 LEAD generation cap reached, idling for XO audit
-2026-12-27T10:14:37 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T10:16:37 BRIDGE git pull Already up to date.
-2026-12-27T10:16:37 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T10:16:37 LEAD generation cap reached, idling for XO audit
 2026-12-27T10:16:37 BRIDGE idle, polling GitHub again in 120s
 2026-12-27T10:18:38 BRIDGE git pull Already up to date.
 2026-12-27T10:18:38 BRIDGE evidence digest throttled (<10m, queued)
@@ -466,3 +387,88 @@ STOPPED: needs human decision. See evidence in outbox.
 2026-12-27T11:10:53 LEAD generation cap reached, idling for XO audit
 2026-12-27T11:10:53 BRIDGE idle, polling GitHub again in 120s
 2026-12-27T11:12:54 BRIDGE git pull Already up to date.
+2026-12-27T11:12:54 BRIDGE digest written for bot workflow issue
+2026-12-27T11:12:54 BRIDGE evidence digest written (bot workflow will issue+assign)
+2026-12-27T11:12:54 LEAD generation cap reached, idling for XO audit
+2026-12-27T11:12:54 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T11:14:55 BRIDGE git pull Already up to date.
+2026-12-27T11:14:55 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T11:14:55 LEAD generation cap reached, idling for XO audit
+2026-12-27T11:14:55 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T11:16:55 BRIDGE git pull Already up to date.
+2026-12-27T11:16:55 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T11:16:55 LEAD generation cap reached, idling for XO audit
+2026-12-27T11:16:55 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T11:18:56 BRIDGE git pull ++++++++++++++++++
+ operator-update/Pending.json    |   6 +
+ 2 files changed, 957 insertions(+)
+ create mode 100644 operator-update/Orchestrator.py
+ create mode 100644 operator-update/Pending.json
+From https://github.com/michael3043-cpu/sightline-bridge
+   96aab01..e63deac  main       -> origin/main
+2026-12-27T11:18:56 BRIDGE update fetched from repo, version v56
+2026-12-27T11:18:56 BRIDGE self-update applied v56 backup C:\Sightline-Staff\bridge\backup-selfupdate-20261227-111856
+2026-12-27T11:18:56 BRIDGE evidence published to repo operator-evidence 20261227-111856
+2026-12-27T11:18:59 BRIDGE push ok branch 'main' set up to track 'origin/main'.
+To https://github.com/michael3043-cpu/sightline-bridge.git
+   e63deac..039cad0  HEAD -> main | evidence digest throttled (<10m, queued)
+2026-12-27T11:18:59 BRIDGE restarting into updated operator
+2026-12-27T11:18:59 BRIDGE git pull Already up to date.
+2026-12-27T11:18:59 BRIDGE evidence published to repo operator-evidence 20261227-111859
+2026-12-27T11:19:01 BRIDGE push ok branch 'main' set up to track 'origin/main'.
+To https://github.com/michael3043-cpu/sightline-bridge.git
+   039cad0..a491bdc  HEAD -> main | evidence digest throttled (<10m, queued)
+2026-12-27T11:19:01 PHASE START CAMPAIGN 1H: compile proof, verify, panel, feature audit, feeder gate - Pack A: 70e deterministic main.rs rewrite + cargo check --all-targets + test; 71/72 verify; 74 panel extraction with load marker; 75 verify; 77 read-only FEATURE-STATUS.md audit; 76 feeder gate. UTF-8 subprocess hardening in operator+bridge. No spending/credentials/live money/signing/merge.
+2026-12-27T11:19:01 NOTIFY notify suppressed (low)
+2026-12-27T11:19:02 RESUME SKIP completed 70e-main-rs-repair
+2026-12-27T11:19:02 RESUME SKIP completed 71-verify-state
+2026-12-27T11:19:02 RESUME SKIP completed 72-verify-signing-m2
+2026-12-27T11:19:02 RESUME SKIP completed 74-extract-panel
+2026-12-27T11:19:02 RESUME SKIP completed 75-campaign-verify
+2026-12-27T11:19:02 RESUME SKIP completed 77-feature-status-audit
+2026-12-27T11:19:02 MILESTONE NOTED (already completed, continuing): Feeder spending gate: review MILESTONE-REPORT.md and FEEDER-DECISION.md. Self-chain to next work; only the spending decision parks.
+2026-12-27T11:19:02 RESUME SKIP completed 76-MILESTONE-feeder-gate
+2026-12-27T11:19:02 BRIDGE evidence published to repo operator-evidence 20261227-111902
+2026-12-27T11:19:02 PHASE COMPLETE - report at C:\Sightline-Staff\bridge\PHASE-REPORT.md
+2026-12-27T11:19:02 NOTIFY sent (200)
+2026-12-27T11:19:03 BRIDGE git pull Already up to date.
+2026-12-27T11:19:42 NEXT PHASE DRAFTED: CAMPAIGN 1I: backend tests, frontend import UI, feeder consistency - 5 tasks
+2026-12-27T11:19:42 NOTIFY notify suppressed (low)
+2026-12-27T11:19:42 PHASE START CAMPAIGN 1I: backend tests, frontend import UI, feeder consistency - Add verifiable backend tests for provenance integrity and data-safety validation, extend the frontend panel with a JSON import loader and completeness indicator, and write a feeder shortlist schema-consistency test. All additive, no M1 evidence packs, no human gates crossed.
+2026-12-27T11:19:42 NOTIFY notify suppressed (low)
+2026-12-27T11:19:43 AI-EDIT 1i-1-provenance-chain-test iteration 1/4
+2026-12-27T11:20:00 AI-EDIT 1i-1-provenance-chain-test iteration 2/4
+2026-12-27T11:20:40 AI-EDIT 1i-1-provenance-chain-test iteration 3/4
+2026-12-27T11:21:11 AI-EDIT 1i-1-provenance-chain-test iteration 4/4
+2026-12-27T11:21:36 VERDICT 1i-1-provenance-chain-test FAIL_REPAIRABLE - Structured step failure in evidence.
+2026-12-27T11:21:36 NOTIFY notify suppressed (low)
+2026-12-27T11:21:36 NOTIFY notify suppressed (low)
+2026-12-27T11:21:36 AI-EDIT 1i-2-frontend-import-loader iteration 1/4
+2026-12-27T11:21:52 VERDICT 1i-2-frontend-import-loader PASS - All structured steps passed.
+2026-12-27T11:21:52 NOTIFY notify suppressed (low)
+2026-12-27T11:21:54 GIT pushed
+2026-12-27T11:21:54 AI-EDIT 1i-3-feeder-schema-consistency iteration 1/4
+2026-12-27T11:22:19 VERDICT 1i-3-feeder-schema-consistency FAIL_REPAIRABLE - Structured step failure in evidence.
+2026-12-27T11:22:19 NOTIFY notify suppressed (low)
+2026-12-27T11:22:19 AI-EDIT 1i-3-feeder-schema-consistency iteration 2/4
+2026-12-27T11:23:47 AI-EDIT 1i-3-feeder-schema-consistency iteration 3/4
+2026-12-27T11:24:20 AI-EDIT 1i-3-feeder-schema-consistency iteration 4/4
+2026-12-27T11:24:44 VERDICT 1i-3-feeder-schema-consistency FAIL_REPAIRABLE - Structured step failure in evidence.
+2026-12-27T11:24:44 NOTIFY notify suppressed (low)
+2026-12-27T11:24:44 NOTIFY notify suppressed (low)
+2026-12-27T11:24:45 AI-EDIT 1i-4-data-safety-validation-test iteration 1/4
+2026-12-27T11:25:14 AI-EDIT 1i-4-data-safety-validation-test iteration 2/4
+2026-12-27T11:25:38 AI-EDIT 1i-4-data-safety-validation-test iteration 3/4
+2026-12-27T11:25:55 AI-EDIT 1i-4-data-safety-validation-test iteration 4/4
+2026-12-27T11:26:12 VERDICT 1i-4-data-safety-validation-test FAIL_REPAIRABLE - Structured step failure in evidence.
+2026-12-27T11:26:12 NOTIFY notify suppressed (low)
+2026-12-27T11:26:12 NOTIFY notify suppressed (low)
+2026-12-27T11:26:13 AI-EDIT 1i-5-frontend-completeness-indicator iteration 1/4
+2026-12-27T11:26:32 VERDICT 1i-5-frontend-completeness-indicator PASS - All structured steps passed.
+2026-12-27T11:26:32 NOTIFY notify suppressed (low)
+2026-12-27T11:26:34 GIT pushed
+2026-12-27T11:26:34 BRIDGE evidence published to repo operator-evidence 20261227-112634
+2026-12-27T11:26:34 PHASE COMPLETE - report at C:\Sightline-Staff\bridge\PHASE-REPORT.md
+2026-12-27T11:26:35 NOTIFY sent (200)
+2026-12-27T11:26:35 SELF-CHAIN DESPITE PARKED (near-complete directive): [] ['1i-1-provenance-chain-test', '1i-3-feeder-schema-consistency', '1i-4-data-safety-validation-test']
+2026-12-27T11:26:35 BRIDGE evidence published to repo operator-evidence 20261227-112635
