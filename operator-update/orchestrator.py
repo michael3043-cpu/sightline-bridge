@@ -4,7 +4,7 @@ No silent exceptions: every failure lands in the digest verbatim.
 """
 import json, os, pathlib, re, shutil, subprocess, sys, time, urllib.request, datetime, hashlib
 
-VERSION = "v60"
+VERSION = "v61"
 ROOT = pathlib.Path(os.environ.get("SIGHTLINE_ROOT", r"C:\Sightline-Staff\bridge"))
 REPO = pathlib.Path(os.environ.get("SIGHTLINE_REPO", r"C:\Users\micha\Documents\GitHub\sightline"))
 BRIDGE = pathlib.Path(os.environ.get("SIGHTLINE_BRIDGE", r"C:\Sightline-Staff\bridge-repo"))
@@ -180,11 +180,12 @@ def run_task(task, st, report):
     return False
 
 def publish_product(name):
-    # Established workflow: operator commits product changes on the current
-    # branch, including main, and pushes. No branch guard.
     code, branch = git(REPO, "branch", "--show-current")
-    git(REPO, "add", "FEEDER-DECISION.md", "FEATURE-STATUS.md", "FRONTEND-IMPORT-CHECK.md", "src-tauri/src", "src")
-    code, out = git(REPO, "commit", "-m", f"bridge v60: {name}")
+    for rel in ("FEEDER-DECISION.md", "FEATURE-STATUS.md", "FRONTEND-IMPORT-CHECK.md", "src-tauri/src", "src"):
+        if (REPO / rel).exists():
+            code, out = git(REPO, "add", rel)
+            if code != 0: log("PRODUCT add failed", rel, code, out[-200:])
+    code, out = git(REPO, "commit", "-m", f"bridge v61: {name}")
     log("PRODUCT commit branch", repr(branch), code, out[-200:])
     if code == 0:
         code, out = git(REPO, "push")
@@ -214,7 +215,7 @@ def publish_evidence(st, report):
             body += "\n\n===== ORCHESTRATOR LOG TAIL =====\n" + "\n".join(LOG.read_text(encoding="utf-8", errors="replace").splitlines()[-120:])
         (out_dir / "DIGEST.md").write_text(body, encoding="utf-8")
         git(BRIDGE, "add", "operator-evidence")
-        code, out = git(BRIDGE, "commit", "-m", "bridge v60: evidence")
+        code, out = git(BRIDGE, "commit", "-m", "bridge v61: evidence")
         if code == 0:
             code, out = git(BRIDGE, "push")
             log("BRIDGE evidence push", code, out[-200:])
@@ -259,7 +260,7 @@ def self_update():
 
 def cycle(st):
     st["cycle"] += 1; save_state(st)
-    report = [f"# Sightline v60 cycle {st['cycle']} {now()}", f"Gates parked for human: {', '.join(GATES)}", ""]
+    report = [f"# Sightline v61 cycle {st['cycle']} {now()}", f"Gates parked for human: {', '.join(GATES)}", ""]
     packs = fetch_packs(st)
     tasks = []
     for key, pack in packs:
