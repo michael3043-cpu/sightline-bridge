@@ -362,7 +362,7 @@ def email_evidence():
                 last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
                 if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
             except Exception: pass
-        # Lane A v53: NO issue creation here. Owner-created issues never
+        # Lane A v54: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -523,16 +523,17 @@ def lead_pack():
         log("LEAD generation cap reached, idling for XO audit"); return None
     gen+=1; LEAD_STATE.write_text(json.dumps({"generation":gen}))
     stamp=datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    pack={"name":f"LEAD GEN {gen}: verify, feeder research, build next",
-      "goal":"Near-complete directive: verify compile/tests, fill feeder shortlist, update feature status from evidence. No spending/credentials/live money/signing/merge.",
+    pack={"name":f"LEAD GEN {gen}: finish-line tests, frontend, feeder consistency",
+      "goal":"FINISH-LINE: M1 frozen, no M1 evidence tasks. Backend tests first, frontend second, one consistent feeder shortlist third. No spending/credentials/live money/signing/merge.",
       "human_gates":["feeder spending approval","live money","credentials","signing key management","merge to main"],
       "queue":[
         {"name":f"lead{gen}-cargo-check","task":{"name":"cargo check","workdir":str(REPO),"steps":[{"type":"command","name":"cargo check","argv":["cargo","check","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
         {"name":f"lead{gen}-cargo-test","task":{"name":"cargo test","workdir":str(REPO),"steps":[{"type":"command","name":"cargo test","argv":["cargo","test","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
-        {"name":f"lead{gen}-feeder-shortlist","ai_goal":"Update FEEDER-DECISION.md in the repo: fill the Candidate A/B/C shortlist with real US equities data providers evaluated against the criteria already in that file (NBBO, tick timestamps, 20-day baseline, halt flags, latency, cost <=$50/mo preferred <=$20, free tier). Name providers, monthly cost, and which criteria each meets or misses. Research only: no signup, no credentials, no spending. Keep the human spending gate section intact.","acceptance":"FEEDER-DECISION.md candidate shortlist filled with named providers and costs","max_iterations":6,"git_publish":True},
+        {"name":f"lead{gen}-feeder-consistency","ai_goal":"Reconcile FEEDER-DECISION.md into ONE consistent shortlist. Prior reports conflict (Alpaca/Polygon/IEX vs Polygon/Alpaca/Finnhub). Exactly three candidates, one price each, scored vs criteria in file, delete contradictory lists. Research only, no signup/credentials/spending. Keep spending gate.","acceptance":"one candidate table, no contradictions","max_iterations":6,"git_publish":True},
         {"name":f"lead{gen}-feature-audit","ai_goal":"Update FEATURE-STATUS.md in the repo using the cargo check/test evidence from this pack plus existing evidence files. Mark tested/operational only with explicit test-pass evidence, built-not-tested for code present without test evidence, not-built for absent features. Cite evidence per feature. Do not invent status.","acceptance":"FEATURE-STATUS.md updated with evidence citations","max_iterations":6,"git_publish":True},
-        {"name":f"lead{gen}-author-next-pack","ai_goal":f"Author the next huge build pack (30-50 tasks, verify-after-build pairs, park-and-continue, gates intact) as valid JSON with keys name/goal/human_gates/queue, each queue item having name plus task or ai_goal. Write it INSIDE the repo at operator-packs/lead-gen{gen}-{stamp}.json. Target only not-built or built-not-tested features from FEATURE-STATUS.md. Deterministic task steps may only use cargo/git/python commands; python steps need allow_python true and must not contain open(, os., sys., or __. No feeder spending, credentials, live money, signing keys, or merge tasks.","acceptance":"operator-packs lead pack JSON exists in repo, 30-50 queue items","max_iterations":8,"git_publish":True},
-        {"name":f"lead{gen}-validate-pack","task":{"name":"validate","workdir":str(REPO),"steps":[{"type":"scan_files","name":"lead pack exists","files":[f"operator-packs/lead-gen{gen}-{stamp}.json"],"terms":["queue"]}]},"git_publish":True},
+        {"name":f"lead{gen}-backend-tests","ai_goal":"Write REAL Rust tests for db.rs: records create/read with provenance, backup/restore round-trip, import preview/apply validation. Must run under cargo test, count above zero, all passing. Fix bugs minimally if exposed.","acceptance":"cargo test >0 tests passing","max_iterations":8,"git_publish":True},
+        {"name":f"lead{gen}-frontend-panel","ai_goal":"Extract one more self-contained panel from src/index.html into separate file loaded by index.html, OR verify/fix feeder import UI wiring vs records_import_preview/apply. Preserve behavior/markers/provenance. No redesign.","acceptance":"panel extracted or import UI verified","max_iterations":8,"git_publish":True},
+        {"name":f"lead{gen}-cargo-test-proof","task":{"name":"cargo test proof","workdir":str(REPO),"steps":[{"type":"command","name":"cargo test","argv":["cargo","test","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
       ]}
     PACKS_DIR.mkdir(exist_ok=True)
     dest=PACKS_DIR/f"00-lead-gen{gen}-{stamp}.json"
@@ -753,7 +754,8 @@ def run_ai_item(phase, item, report):
     return "PARKED"
 
 
-ROADMAP = """M1 (active): all of 20B complete - provenance populated end to end,
+ROADMAP = """FINISH-LINE DIRECTIVE (XO, 2026-12-27): M1 is FROZEN. Provenance, v0.20.3, sale-list, clippy clean are DONE. No more M1 evidence/audit/verification packs. Priority: (1) real backend tests (cargo test passes with zero tests), (2) frontend modularization/panel extraction and feeder import UI, (3) one consistent feeder shortlist. One completion declaration per milestone maximum.
+M1 (frozen): all of 20B complete - provenance populated end to end,
 v0.20.3, build, signed self-update verified (human gate), audit diff clean,
 20B-2 sale-list implemented with exit evidence.
 M2: 20C data-safety. M3: live feeder in paper (human spending decision).
@@ -768,7 +770,7 @@ def draft_next_phase(finished_phase, report):
         "instruction": ("The finished chunk is done. Draft the NEXT chunk of "
             "generative staff tasks toward the current roadmap milestone. 3-6 ai_goal items, each concrete, "
             "verifiable, additive. Context entries are [file, regex] pairs and file MUST be an existing file path, never a folder. "
-            "Do not repeat finished work. Do not cross human gates. "
+            "Do not repeat finished work. Do not cross human gates. M1 IS FROZEN: never draft M1 evidence, audit, or verification tasks. Draft only backend tests, frontend modularization/import UI, or feeder consistency work. "
             "If all current milestone implementation work is genuinely complete and only human "
             "gates remain, reply {\"m1_implementation_complete\": true, \"reason\": \"...\"}"),
         "roadmap": ROADMAP,
@@ -780,7 +782,12 @@ def draft_next_phase(finished_phase, report):
                                  "context": [["src/index.html","regex"]],
                                  "acceptance_markers": [["src/index.html","marker"]], "max_iterations": 4, "git_publish": True}]}}}))
     if out.get("m1_implementation_complete"):
-        log("M1 IMPLEMENTATION COMPLETE (staff judgment):", out.get("reason",""))
+        _cm=ROOT/"m1-complete-declared.txt"
+        if _cm.exists():
+            log("M1 COMPLETE REPEAT SUPPRESSED (finish-line):", out.get("reason","")[:200])
+        else:
+            _cm.write_text(datetime.datetime.now().isoformat(),encoding="utf-8")
+            log("M1 IMPLEMENTATION COMPLETE (staff judgment, final):", out.get("reason",""))
         log("NOTIFY", notify_phone("Sightline milestone",
             "M1 implementation complete per staff. Human gates remain: build/sign/self-update review.",
             priority="urgent"))
@@ -908,8 +915,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v53 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v53 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v54 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v54 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
