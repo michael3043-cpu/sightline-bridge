@@ -363,7 +363,7 @@ def email_evidence():
                 last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
                 if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
             except Exception: pass
-        # Lane A v56: NO issue creation here. Owner-created issues never
+        # Lane A v57: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -436,7 +436,7 @@ def write_status(state,detail=""):
         st=load_state().get("completed",{})
         done=sum(len(v) for v in st.values())
         (EVIDENCE_OUT/"STATUS.json").write_text(json.dumps({
-            "operator":"v56","state":state,"detail":detail,
+            "operator":"v57","state":state,"detail":detail,
             "ts":datetime.datetime.now().isoformat(timespec="seconds"),
             "tasks_completed_total":done,
             "packs_waiting":sorted(p.name for p in PACKS_DIR.glob("*.json")) if PACKS_DIR.exists() else [],
@@ -519,21 +519,22 @@ def lead_pack():
     """Staff-lead autonomy: when packs run dry, staff author the next pack
     under LEAD-RULES.md, validate it, and drop it in operator-packs/.
     Capped generations so autonomy never becomes infinite junk."""
-    try: gen=json.loads(LEAD_STATE.read_text()).get("generation",0)
-    except Exception: gen=0
+    try: _st=json.loads(LEAD_STATE.read_text()); gen=_st.get("generation",0)
+    except Exception: _st={}; gen=0
+    if time.time()-float(_st.get("last_lead_ts",0))<180:
+        log("LEAD brake: last generation <180s ago, polling instead of rapid-fire"); return None
     if gen>=MAX_LEAD_GENERATIONS:
         log("LEAD generation cap reached, resetting counter and continuing (no XO idle)"); gen=20
-    gen+=1; LEAD_STATE.write_text(json.dumps({"generation":gen}))
+    gen+=1; LEAD_STATE.write_text(json.dumps({"generation":gen,"last_lead_ts":time.time()}))
     stamp=datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     pack={"name":f"LEAD GEN {gen}: finish-line tests, frontend, feeder consistency",
       "goal":"FINISH-LINE: backend tests first, frontend panel/import UI second, one consistent feeder shortlist third. Acceptance markers use src-tauri/src/ paths. Allowed steps only: command with cargo/git status/log, scan_files, assert_count, replace_exact, write_file. No python steps, no type, no git ls-files/show. No spending/credentials/live money/signing/merge.",
       "human_gates":["feeder spending approval","live money","credentials","signing key management","merge to main"],
       "queue":[
         {"name":f"lead{gen}-cargo-check","task":{"name":"cargo check","workdir":str(REPO),"steps":[{"type":"command","name":"cargo check","argv":["cargo","check","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
-        {"name":f"lead{gen}-cargo-test","task":{"name":"cargo test","workdir":str(REPO),"steps":[{"type":"command","name":"cargo test","argv":["cargo","test","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
-        {"name":f"lead{gen}-feeder-consistency","ai_goal":"Reconcile FEEDER-DECISION.md into ONE shortlist, exactly three candidates, delete contradictions. Research only.","acceptance":"one candidate table","max_iterations":6,"git_publish":True},
+        {"name":f"lead{gen}-feeder-consistency","ai_goal":"Reconcile FEEDER-DECISION.md into ONE shortlist, exactly three candidates, delete contradictions. Research only. Do NOT edit any Rust file, do NOT register or create feeder.rs or any module.","acceptance":"one candidate table","max_iterations":6,"git_publish":True},
         {"name":f"lead{gen}-feature-audit","ai_goal":"Update FEATURE-STATUS.md in the repo using the cargo check/test evidence from this pack plus existing evidence files. Mark tested/operational only with explicit test-pass evidence, built-not-tested for code present without test evidence, not-built for absent features. Cite evidence per feature. Do not invent status.","acceptance":"FEATURE-STATUS.md updated with evidence citations","max_iterations":6,"git_publish":True},
-        {"name":f"lead{gen}-backend-tests","ai_goal":"Write REAL Rust tests for db.rs: records/provenance, backup/restore, import preview/apply. cargo test count above zero, all passing.","acceptance":"cargo test >0 passing","max_iterations":8,"git_publish":True},
+        {"name":f"lead{gen}-backend-tests","ai_goal":"Fix cargo test compile errors first (test code only), then write REAL Rust tests for db.rs: records/provenance, backup/restore, import preview/apply. Append test module at EOF of src-tauri/src/db.rs, never exact-anchor replace on guessed text; if a tests module exists, add fns inside it, never a second mod tests. cargo test count above zero, all passing.","acceptance":"cargo test >0 passing","max_iterations":8,"git_publish":True},
         {"name":f"lead{gen}-frontend-panel","ai_goal":"Extract one panel from src/index.html or verify/fix feeder import UI wiring. Preserve behavior.","acceptance":"panel extracted or import UI verified","max_iterations":8,"git_publish":True},
         {"name":f"lead{gen}-cargo-test-proof","task":{"name":"cargo test proof","workdir":str(REPO),"steps":[{"type":"command","name":"cargo test","argv":["cargo","test","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
       ]}
@@ -923,8 +924,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v56 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v56 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v57 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v57 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
