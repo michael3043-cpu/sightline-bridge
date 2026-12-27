@@ -308,11 +308,18 @@ def email_evidence():
         for name,base in [("STATUS.json",EVIDENCE_OUT),("MILESTONE-REPORT.md",REPO),("FEEDER-DECISION.md",REPO),("FEATURE-STATUS.md",REPO),("DECISION-NEEDED.md",ROOT),("PHASE-REPORT.md",ROOT)]:
             p=base/name
             if p.exists(): parts.append(f"\n===== {name} =====\n"+p.read_text(encoding="utf-8",errors="replace")[:6000])
-        body="SIGHTLINE BRIDGE EVIDENCE "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+"".join(parts)
+        body="@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+"".join(parts)
         h=hashlib.sha256(body.split("\n",1)[1].encode()).hexdigest()
         sent_file=ROOT/"evidence-email-hash.txt"
         if sent_file.exists() and sent_file.read_text().strip()==h: return "evidence deduped"
-        # Lane A v50: NO issue creation here. Owner-created issues never
+        ts_file=ROOT/"evidence-issue-last.txt"
+        urgent=any(k in body for k in ["DECISION-NEEDED","MILESTONE","FEEDER-DECISION"])
+        if ts_file.exists():
+            try:
+                last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
+                if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
+            except Exception: pass
+        # Lane A v51: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -857,8 +864,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v50 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v50 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v51 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v51 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
