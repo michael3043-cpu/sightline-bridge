@@ -1,10 +1,12 @@
 {
   "operator": "v48",
-  "state": "pack-complete",
-  "detail": "00-lead-gen17-20261227-022150.json",
-  "ts": "2026-12-27T02:36:59",
+  "state": "running",
+  "detail": "00-lead-gen18-20261227-023704.json",
+  "ts": "2026-12-27T02:37:05",
   "tasks_completed_total": 45,
-  "packs_waiting": [],
+  "packs_waiting": [
+    "00-lead-gen18-20261227-023704.json"
+  ],
   "packs_done": [
     "00-lead-gen1-20261226-235826.json",
     "00-lead-gen10-20261227-010113.json",
