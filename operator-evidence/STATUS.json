@@ -1,9 +1,9 @@
 {
   "operator": "v48",
   "state": "pack-complete",
-  "detail": "00-lead-gen32-20261227-041958.json",
-  "ts": "2026-12-27T04:20:02",
-  "tasks_completed_total": 95,
+  "detail": "00-lead-gen33-20261227-042004.json",
+  "ts": "2026-12-27T04:20:08",
+  "tasks_completed_total": 96,
   "packs_waiting": [],
   "packs_done": [
     "00-lead-gen1-20261226-235826.json",
@@ -32,6 +32,7 @@
     "00-lead-gen30-20261227-041946.json",
     "00-lead-gen31-20261227-041952.json",
     "00-lead-gen32-20261227-041958.json",
+    "00-lead-gen33-20261227-042004.json",
     "00-lead-gen4-20261227-002123.json",
     "00-lead-gen5-20261227-003207.json",
     "00-lead-gen6-20261227-003745.json",
