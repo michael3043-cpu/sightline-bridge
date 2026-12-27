@@ -29,7 +29,7 @@ def heartbeat(force=False):
                 _old=json.loads(LOCK_FILE.read_text(encoding="utf-8-sig"))
                 if int(_old.get("pid",os.getpid()))!=os.getpid() and now-float(_old.get("heartbeat",0))<120: return
             except Exception: pass
-            LOCK_FILE.write_text(json.dumps({"pid":os.getpid(),"heartbeat":now,"version":"v49"}),encoding="utf-8")
+            LOCK_FILE.write_text(json.dumps({"pid":os.getpid(),"heartbeat":now,"version":"v48"}),encoding="utf-8")
         except Exception: pass
 def acquire_lock():
     # Self-update restart (os.execv on Windows = new pid) inherits a fresh
@@ -270,8 +270,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          { echo "@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE"; echo; cat operator-evidence/STATUS.json; echo; for f in $(ls -t operator-evidence/*-MILESTONE-REPORT.md operator-evidence/*-FEEDER-DECISION.md operator-evidence/*-FEATURE-STATUS.md operator-evidence/*-DECISION-NEEDED.md 2>/dev/null | head -4); do echo "===== $f ====="; head -c 6000 "$f"; echo; done; } > /tmp/body.md
-          recent=$(gh issue list --search "Sightline bridge evidence in:title" --limit 1 --json createdAt --jq ".[0].createdAt // empty"); now=$(date -u +%s); then=$(date -u -d "$recent" +%s 2>/dev/null || echo 0); if [ $((now-then)) -lt 3000 ]; then echo "evidence issue deduped (last <50m)"; else gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md --assignee michael3043-cpu; fi
+          { echo "@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE"; echo; cat operator-evidence/DIGEST.md 2>/dev/null; echo; cat operator-evidence/STATUS.json; echo; for f in $(ls -t operator-evidence/*-MILESTONE-REPORT.md operator-evidence/*-FEEDER-DECISION.md operator-evidence/*-FEATURE-STATUS.md operator-evidence/*-DECISION-NEEDED.md 2>/dev/null | head -4); do echo "===== $f ====="; head -c 6000 "$f"; echo; done; } > /tmp/body.md
+          recent=$(gh issue list --search "Sightline bridge evidence in:title author:app/github-actions" --limit 1 --json createdAt --jq ".[0].createdAt // empty"); now=$(date -u +%s); then=$(date -u -d "$recent" +%s 2>/dev/null || echo 0); if [ $((now-then)) -lt 3000 ]; then echo "evidence issue deduped (last <50m)"; else gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md --assignee michael3043-cpu; fi
 """
         if not p.exists() or p.read_text(encoding="utf-8")!=content:
             p.write_text(content,encoding="utf-8"); log("BRIDGE evidence workflow written")
@@ -283,7 +283,7 @@ def bridge_publish(message):
         if not ensure_bridge_repo(): return "bridge repo unavailable"
         def g(*a): return subprocess.run(["git",*a],cwd=BRIDGE_REPO,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=300)
         g("pull","--ff-only")
-        ensure_evidence_workflow(); g("add","operator-evidence","operator-packs",".github","SIGHTLINE-CANONICAL.md")
+        ensure_evidence_workflow(); g("add","operator-evidence","operator-packs",".github")
         st=g("status","--porcelain").stdout.strip()
         if not st: return "nothing to publish | "+email_evidence()
         g("config","user.name","Sightline Operator"); g("config","user.email","operator@sightline.local")
@@ -308,27 +308,24 @@ def email_evidence():
         for name,base in [("STATUS.json",EVIDENCE_OUT),("MILESTONE-REPORT.md",REPO),("FEEDER-DECISION.md",REPO),("FEATURE-STATUS.md",REPO),("DECISION-NEEDED.md",ROOT),("PHASE-REPORT.md",ROOT)]:
             p=base/name
             if p.exists(): parts.append(f"\n===== {name} =====\n"+p.read_text(encoding="utf-8",errors="replace")[:6000])
-        body="@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+"".join(parts)
+        body="SIGHTLINE BRIDGE EVIDENCE "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+"".join(parts)
         h=hashlib.sha256(body.split("\n",1)[1].encode()).hexdigest()
         sent_file=ROOT/"evidence-email-hash.txt"
         if sent_file.exists() and sent_file.read_text().strip()==h: return "evidence deduped"
-        # v49 digest throttle: max 1 evidence issue per 50m unless gate/milestone content
-        urgent=any(k in body for k in ["DECISION-NEEDED","MILESTONE","FEEDER-DECISION"])
-        ts_file=ROOT/"evidence-issue-last.txt"
-        if not urgent and ts_file.exists():
-            try:
-                last=float(ts_file.read_text().strip())
-                if time.time()-last<3000: return "evidence digest throttled (<50m, queued for next digest)"
-            except Exception: pass
-        # Lane A: gh issue -> GitHub notification email to owner
+        # Lane A v50: NO issue creation here. Owner-created issues never
+        # email and blocked the bot workflow dedupe. Write digest+log tail
+        # into operator-evidence; bridge_publish pushes; github-actions bot
+        # opens assigned issue (different actor -> email fires).
         try:
-            bf=ROOT/"evidence-issue-body.md"; bf.write_text(body,encoding="utf-8")
-            r=subprocess.run(["gh","issue","create","-R","michael3043-cpu/sightline-bridge","--title","Sightline bridge evidence","--body-file",str(bf),"--assignee","michael3043-cpu"],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=120)
-            log("BRIDGE evidence issue assign+mention rc=",r.returncode,(r.stdout+r.stderr).strip()[-200:])
-            if r.returncode==0:
-                sent_file.write_text(h,encoding="utf-8"); ts_file.write_text(str(time.time()),encoding="utf-8"); return "evidence issue created (assigned+mentioned): "+r.stdout.strip()[-120:]
-            gh_err=(r.stdout+r.stderr).strip()[-200:]
-        except Exception as e: gh_err=str(e)
+            EVIDENCE_OUT.mkdir(parents=True,exist_ok=True)
+            tail=""
+            if LOG.exists(): tail="\n===== ORCHESTRATOR LOG TAIL =====\n"+"\n".join(LOG.read_text(encoding="utf-8",errors="replace").splitlines()[-200:])
+            (EVIDENCE_OUT/"DIGEST.md").write_text(body+tail,encoding="utf-8")
+            sent_file.write_text(h,encoding="utf-8"); ts_file.write_text(str(time.time()),encoding="utf-8")
+            log("BRIDGE digest written for bot workflow issue")
+            return "evidence digest written (bot workflow will issue+assign)"
+        except Exception as e:
+            return f"evidence digest write failed: {e}"
         # Lane B: ntfy email header
         try:
             cfg=json.loads((ROOT/"notify.json").read_text(encoding="utf-8-sig")); topic=cfg.get("ntfy_topic","").strip()
@@ -387,7 +384,7 @@ def write_status(state,detail=""):
         st=load_state().get("completed",{})
         done=sum(len(v) for v in st.values())
         (EVIDENCE_OUT/"STATUS.json").write_text(json.dumps({
-            "operator":"v49","state":state,"detail":detail,
+            "operator":"v48","state":state,"detail":detail,
             "ts":datetime.datetime.now().isoformat(timespec="seconds"),
             "tasks_completed_total":done,
             "packs_waiting":sorted(p.name for p in PACKS_DIR.glob("*.json")) if PACKS_DIR.exists() else [],
@@ -860,8 +857,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v49 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v49 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v50 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v50 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
