@@ -1,8 +1,8 @@
 {
   "operator": "v43",
-  "state": "pack-complete",
-  "detail": "00-lead-gen3-20261227-001031.json",
-  "ts": "2026-12-27T00:16:12",
+  "state": "polling",
+  "detail": "",
+  "ts": "2026-12-27T00:20:17",
   "tasks_completed_total": 11,
   "packs_waiting": [],
   "packs_done": [
