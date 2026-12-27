@@ -1,8 +1,8 @@
 {
   "operator": "v43",
-  "state": "pack-complete",
-  "detail": "00-lead-gen11-20261227-010657.json",
-  "ts": "2026-12-27T01:10:28",
+  "state": "stopped",
+  "detail": "",
+  "ts": "2026-12-27T01:10:32",
   "tasks_completed_total": 11,
   "packs_waiting": [],
   "packs_done": [
