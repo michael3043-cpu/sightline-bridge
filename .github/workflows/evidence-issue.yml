@@ -14,5 +14,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          { echo "SIGHTLINE BRIDGE EVIDENCE"; echo; cat operator-evidence/STATUS.json; echo; for f in $(ls -t operator-evidence/*-MILESTONE-REPORT.md operator-evidence/*-FEEDER-DECISION.md operator-evidence/*-FEATURE-STATUS.md operator-evidence/*-DECISION-NEEDED.md 2>/dev/null | head -4); do echo "===== $f ====="; head -c 6000 "$f"; echo; done; } > /tmp/body.md
-          gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md
+          { echo "@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE"; echo; cat operator-evidence/STATUS.json; echo; for f in $(ls -t operator-evidence/*-MILESTONE-REPORT.md operator-evidence/*-FEEDER-DECISION.md operator-evidence/*-FEATURE-STATUS.md operator-evidence/*-DECISION-NEEDED.md 2>/dev/null | head -4); do echo "===== $f ====="; head -c 6000 "$f"; echo; done; } > /tmp/body.md
+          gh issue create --title "Sightline bridge evidence" --body-file /tmp/body.md --assignee michael3043-cpu
