@@ -1,8 +1,8 @@
 {
   "operator": "v43",
-  "state": "polling",
-  "detail": "",
-  "ts": "2026-12-27T00:20:17",
+  "state": "awaiting-xo-audit",
+  "detail": "evidence published, auto-release check",
+  "ts": "2026-12-27T00:21:14",
   "tasks_completed_total": 11,
   "packs_waiting": [],
   "packs_done": [
