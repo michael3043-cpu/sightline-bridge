@@ -1,10 +1,10 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:05:16
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:10:12
 
 ===== STATUS.json =====
 {
   "operator": "v61",
-  "ts": "2026-12-27T15:05:16",
-  "cycle": 5,
+  "ts": "2026-12-27T15:10:12",
+  "cycle": 6,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -17,9 +17,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 15,
-    "backend-tests": 15,
-    "cargo-test-proof": 15,
+    "cargo-check": 18,
+    "backend-tests": 18,
+    "cargo-test-proof": 18,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
@@ -27,7 +27,7 @@
 }
 
 ===== PHASE-REPORT.md =====
-# Sightline v61 cycle 5 2026-12-27T15:03:52
+# Sightline v61 cycle 6 2026-12-27T15:07:18
 Gates parked for human: feeder spending, credentials, live money, signing, merge
 
 - feeder-restore: SKIP already PASS 2026-12-27T14:47:26
@@ -150,7 +150,7 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 ```
 - backend-tests: FAIL attempt 2
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": false, "detail": "find matched 0 times, need exactly 1"}]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -191,7 +191,7 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 ```
 - backend-tests: FAIL attempt 3
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": false, "detail": "find matched 0 times, need exactly 1"}]
+[{"step": "model", "ok": false, "detail": "MODEL ERROR JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"}]
 verify exit=101
 stdout:
 
@@ -359,28 +359,6 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T14:47:35 RUN cargo-check attempt 3
-2026-12-27T14:47:36 VERDICT cargo-check FAIL attempt 3
-2026-12-27T14:47:36 RUN backend-tests attempt 1
-2026-12-27T14:48:38 VERDICT backend-tests FAIL attempt 1
-2026-12-27T14:48:38 RUN backend-tests attempt 2
-2026-12-27T14:49:09 VERDICT backend-tests FAIL attempt 2
-2026-12-27T14:49:09 RUN backend-tests attempt 3
-2026-12-27T14:49:52 VERDICT backend-tests FAIL attempt 3
-2026-12-27T14:49:52 RUN cargo-test-proof attempt 1
-2026-12-27T14:49:54 VERDICT cargo-test-proof FAIL attempt 1
-2026-12-27T14:49:54 RUN cargo-test-proof attempt 2
-2026-12-27T14:49:55 VERDICT cargo-test-proof FAIL attempt 2
-2026-12-27T14:49:55 RUN cargo-test-proof attempt 3
-2026-12-27T14:49:56 VERDICT cargo-test-proof FAIL attempt 3
-2026-12-27T14:49:56 RUN frontend-import-ui attempt 1
-2026-12-27T14:50:12 VERDICT frontend-import-ui PASS attempt 1
-2026-12-27T14:50:12 PRODUCT commit branch '20b-truth' 0 [20b-truth e6b93b2] bridge v60: frontend-import-ui
- 4 files changed, 189 insertions(+), 60 deletions(-)
- create mode 100644 FRONTEND-IMPORT-CHECK.md
-2026-12-27T14:50:14 PRODUCT push 0 To https://github.com/michael3043-cpu/sightline.git
-   f5a6463..e6b93b2  20b-truth -> 20b-truth
-2026-12-27T14:50:14 RUN feature-status attempt 1
 2026-12-27T14:50:40 VERDICT feature-status PASS attempt 1
 2026-12-27T14:50:40 PRODUCT commit branch '20b-truth' 0 [20b-truth 93243c1] bridge v60: feature-status
  1 file changed, 37 insertions(+), 24 deletions(-)
@@ -479,3 +457,25 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 2026-12-27T15:05:15 VERDICT cargo-test-proof FAIL attempt 2
 2026-12-27T15:05:15 RUN cargo-test-proof attempt 3
 2026-12-27T15:05:16 VERDICT cargo-test-proof FAIL attempt 3
+2026-12-27T15:05:18 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
+   2b3fc65..e30b1ac  main -> main
+2026-12-27T15:05:18 idle, polling in 120 s
+2026-12-27T15:07:18 BRIDGE pull 0 Already up to date.
+2026-12-27T15:07:18 RUN cargo-check attempt 1
+2026-12-27T15:07:19 VERDICT cargo-check FAIL attempt 1
+2026-12-27T15:07:19 RUN cargo-check attempt 2
+2026-12-27T15:07:20 VERDICT cargo-check FAIL attempt 2
+2026-12-27T15:07:20 RUN cargo-check attempt 3
+2026-12-27T15:07:21 VERDICT cargo-check FAIL attempt 3
+2026-12-27T15:07:21 RUN backend-tests attempt 1
+2026-12-27T15:07:46 VERDICT backend-tests FAIL attempt 1
+2026-12-27T15:07:46 RUN backend-tests attempt 2
+2026-12-27T15:08:23 VERDICT backend-tests FAIL attempt 2
+2026-12-27T15:08:23 RUN backend-tests attempt 3
+2026-12-27T15:10:08 VERDICT backend-tests FAIL attempt 3
+2026-12-27T15:10:08 RUN cargo-test-proof attempt 1
+2026-12-27T15:10:09 VERDICT cargo-test-proof FAIL attempt 1
+2026-12-27T15:10:09 RUN cargo-test-proof attempt 2
+2026-12-27T15:10:10 VERDICT cargo-test-proof FAIL attempt 2
+2026-12-27T15:10:10 RUN cargo-test-proof attempt 3
+2026-12-27T15:10:12 VERDICT cargo-test-proof FAIL attempt 3
