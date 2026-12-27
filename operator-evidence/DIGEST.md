@@ -1,10 +1,10 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T14:54:15
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T14:58:23
 
 ===== STATUS.json =====
 {
   "operator": "v61",
-  "ts": "2026-12-27T14:54:15",
-  "cycle": 2,
+  "ts": "2026-12-27T14:58:23",
+  "cycle": 3,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -17,9 +17,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 6,
-    "backend-tests": 6,
-    "cargo-test-proof": 6,
+    "cargo-check": 9,
+    "backend-tests": 9,
+    "cargo-test-proof": 9,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
@@ -27,7 +27,7 @@
 }
 
 ===== PHASE-REPORT.md =====
-# Sightline v61 cycle 2 2026-12-27T14:52:43
+# Sightline v61 cycle 3 2026-12-27T14:56:17
 Gates parked for human: feeder spending, credentials, live money, signing, merge
 
 - feeder-restore: SKIP already PASS 2026-12-27T14:47:26
@@ -109,7 +109,7 @@ error: could not compile `sightline` (lib) due to 2 previous errors
 - cargo-check: PARKED after 3 attempts, continuing to next task
 - backend-tests: FAIL attempt 1
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
+", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}, {"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}, {"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -129,45 +129,39 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `serde_json::Value: ToSql` is not satisfied
-   --> src\db.rs:761:17
-    |
-761 |                 rusqlite::params![key, rec_id],
-    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `ToSql` is not implemented for `serde_json::Value`
-    |
-    = help: the following other types implement trait `ToSql`:
-              &T
-              Arc<T>
-              Box<T>
-              Cow<'_, T>
-              NonZero<i16>
-              NonZero<i32>
-              NonZero<i64>
-              NonZero<i8>
-            and 29 others
-    = note: required for `&serde_json::Value` to implement `ToSql`
-    = note: required for the cast from `&&serde_json::Value` to `&dyn ToSql`
-    = note: this error originates in the macro `rusqlite::params` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-error[E0658]: use of unstable library feature `str_as_str`
-  --> src\feeder.rs:39:42
+error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
+  --> src\feeder.rs:39:38
    |
-39 |             assert!(obj.contains_key(key.as_str()), "missing expected key: {}", key);
-   |                                          ^^^^^^
+39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
+   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
+   |                         |
+   |                         required by a bound introduced by this call
    |
-   = note: see issue #130366 <https://github.com/rust-lang/rust/issues/130366> for more information
+help: the trait `Borrow<&_>` is not implemented for `std::string::String`
+      but trait `Borrow<_>` is implemented for it
+  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
+   = help: for that trait implementation, expected `str`, found `&str`
+note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
+  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
+   |
+48 | impl Map<String, Value> {
+...
+96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
+97 |     where
+98 |         String: Borrow<Q>,
+   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
 
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433, E0658.
+Some errors have detailed explanations: E0277, E0433.
 For more information about an error, try `rustc --explain E0277`.
-error: could not compile `sightline` (lib test) due to 4 previous errors
+error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - backend-tests: FAIL attempt 2
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}, {"step": "replace_exact", "file": "src-tauri/src/feeder.rs", "ok": true, "detail": "replaced exactly once"}]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -219,7 +213,7 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 ```
 - backend-tests: FAIL attempt 3
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/feeder.rs", "ok": false, "detail": "find matched 0 times, need exactly 1"}]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -431,28 +425,6 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T14:31:16 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:33:16 BRIDGE sync in-sync
-2026-12-27T14:33:16 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:33:16 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:33:16 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:35:17 BRIDGE sync in-sync
-2026-12-27T14:35:17 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:35:17 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:35:17 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:37:17 BRIDGE sync in-sync
-2026-12-27T14:37:17 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:37:17 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:37:17 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:39:18 BRIDGE sync in-sync
-2026-12-27T14:39:18 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:39:18 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:39:18 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:41:18 BRIDGE sync in-sync
-2026-12-27T14:41:18 BRIDGE digest written for bot workflow issue
-2026-12-27T14:41:18 BRIDGE evidence digest written (bot workflow will issue+assign)
-2026-12-27T14:41:19 BRIDGE sync in-sync
-2026-12-27T14:41:21 BRIDGE push ok branch 'main' set up to track 'origin/main'.
 To https://github.com/michael3043-cpu/sightline-bridge.git
    aa931df..8e7dab8  HEAD -> main | evidence deduped
 2026-12-27T14:41:21 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
@@ -551,3 +523,25 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 2026-12-27T14:54:14 VERDICT cargo-test-proof FAIL attempt 2
 2026-12-27T14:54:14 RUN cargo-test-proof attempt 3
 2026-12-27T14:54:15 VERDICT cargo-test-proof FAIL attempt 3
+2026-12-27T14:54:17 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
+   e96be21..776a46a  main -> main
+2026-12-27T14:54:17 idle, polling in 120 s
+2026-12-27T14:56:17 BRIDGE pull 0 Already up to date.
+2026-12-27T14:56:17 RUN cargo-check attempt 1
+2026-12-27T14:56:18 VERDICT cargo-check FAIL attempt 1
+2026-12-27T14:56:18 RUN cargo-check attempt 2
+2026-12-27T14:56:19 VERDICT cargo-check FAIL attempt 2
+2026-12-27T14:56:19 RUN cargo-check attempt 3
+2026-12-27T14:56:20 VERDICT cargo-check FAIL attempt 3
+2026-12-27T14:56:20 RUN backend-tests attempt 1
+2026-12-27T14:57:38 VERDICT backend-tests FAIL attempt 1
+2026-12-27T14:57:38 RUN backend-tests attempt 2
+2026-12-27T14:58:02 VERDICT backend-tests FAIL attempt 2
+2026-12-27T14:58:02 RUN backend-tests attempt 3
+2026-12-27T14:58:19 VERDICT backend-tests FAIL attempt 3
+2026-12-27T14:58:19 RUN cargo-test-proof attempt 1
+2026-12-27T14:58:21 VERDICT cargo-test-proof FAIL attempt 1
+2026-12-27T14:58:21 RUN cargo-test-proof attempt 2
+2026-12-27T14:58:22 VERDICT cargo-test-proof FAIL attempt 2
+2026-12-27T14:58:22 RUN cargo-test-proof attempt 3
+2026-12-27T14:58:23 VERDICT cargo-test-proof FAIL attempt 3
