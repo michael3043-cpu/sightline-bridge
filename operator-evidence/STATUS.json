@@ -1,10 +1,12 @@
 {
   "operator": "v48",
-  "state": "phase-done",
-  "detail": "entering bridge loop",
-  "ts": "2026-12-27T01:41:30",
+  "state": "running",
+  "detail": "00-lead-gen13-20261227-014135.json",
+  "ts": "2026-12-27T01:41:36",
   "tasks_completed_total": 22,
-  "packs_waiting": [],
+  "packs_waiting": [
+    "00-lead-gen13-20261227-014135.json"
+  ],
   "packs_done": [
     "00-lead-gen1-20261226-235826.json",
     "00-lead-gen10-20261227-010113.json",
