@@ -1,8 +1,8 @@
 {
-  "operator": "v57",
-  "state": "self-updated",
-  "detail": "v58",
-  "ts": "2026-12-27T12:00:23",
+  "operator": "v58",
+  "state": "phase-done",
+  "detail": "entering bridge loop",
+  "ts": "2026-12-27T12:00:38",
   "tasks_completed_total": 151,
   "packs_waiting": [],
   "packs_done": [
