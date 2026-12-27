@@ -1,8 +1,8 @@
 {
   "operator": "v57",
-  "state": "pack-complete",
-  "detail": "00-lead-gen83-20261227-114811.json",
-  "ts": "2026-12-27T12:00:20",
+  "state": "self-updated",
+  "detail": "v58",
+  "ts": "2026-12-27T12:00:23",
   "tasks_completed_total": 151,
   "packs_waiting": [],
   "packs_done": [
