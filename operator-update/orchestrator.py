@@ -5,7 +5,7 @@ The local model closes the loop the human was doing:
 Deterministic code enforces guardrails; the model only decides and drafts.
 Stops at human gates: merge, release, signing, live money.
 """
-import json, pathlib, subprocess, sys, time, urllib.request, datetime, re, os, threading
+import json, re, pathlib, subprocess, sys, time, urllib.request, datetime, re, os, threading
 
 ROOT = pathlib.Path(r"C:\Sightline-Staff\bridge")
 REPO = pathlib.Path(r"C:\Users\micha\Documents\GitHub\sightline")
@@ -166,6 +166,8 @@ def deterministic_pass(evidence):
     if exp and len(r)<exp: return False
     txt=json.dumps(evidence)
     if "STOPPED at first failure" in txt: return False
+    if "cargo" in txt and "running 0 tests" in txt and not re.search(r"running [1-9][0-9]* tests",txt):
+        log("PROOF RULE: cargo test with zero tests is not a pass"); return False
     if isinstance(evidence,dict) and str(evidence.get("result","")).upper()=="FAIL" and "bridge-evidence.json" not in txt: return False
     return True
 def acceptance_ok(item):
@@ -278,12 +280,29 @@ jobs:
             p.write_text(content,encoding="utf-8"); log("BRIDGE evidence workflow written")
     except Exception as e: log("BRIDGE workflow error",e)
 
+def sync_bridge():
+    """Update lane outranks evidence lane. Fetch; fast-forward if possible;
+    if diverged, drop local evidence commits (regenerable) and reset to
+    origin/main so a user upload can never deadlock updates. Never raises."""
+    try:
+        def g(*a): return subprocess.run(["git",*a],cwd=BRIDGE_REPO,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=300)
+        g("fetch","origin")
+        counts=g("rev-list","--left-right","--count","HEAD...origin/main").stdout.split()
+        ahead,behind=(int(counts[0]),int(counts[1])) if len(counts)==2 else (0,0)
+        if behind and ahead:
+            log("BRIDGE diverged ahead",ahead,"behind",behind,"- dropping local evidence commits, reset to origin/main")
+            g("reset","--hard","origin/main"); publish_evidence(); return "reset-diverged"
+        if behind:
+            r=g("merge","--ff-only","origin/main"); return "ff "+(r.stdout+r.stderr).strip()[-200:]
+        return "in-sync"
+    except Exception as e: return f"sync error: {e}"
+
 def bridge_publish(message):
     """Commit operator-evidence/operator-packs in bridge repo and push. Never raises."""
     try:
         if not ensure_bridge_repo(): return "bridge repo unavailable"
         def g(*a): return subprocess.run(["git",*a],cwd=BRIDGE_REPO,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=300)
-        g("pull","--ff-only")
+        log("BRIDGE sync",sync_bridge())
         ensure_evidence_workflow(); g("add","operator-evidence","operator-packs",".github")
         st=g("status","--porcelain").stdout.strip()
         if not st: return "nothing to publish | "+email_evidence()
@@ -363,7 +382,7 @@ def email_evidence():
                 last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
                 if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
             except Exception: pass
-        # Lane A v57: NO issue creation here. Owner-created issues never
+        # Lane A v58: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -425,8 +444,7 @@ def apply_self_update():
 def git_pull_packs():
     """Mailbox poll: pull repo, fetch any new operator-packs."""
     try:
-        ensure_bridge_repo(); r=subprocess.run(["git","pull","--ff-only"],cwd=BRIDGE_REPO,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=180)
-        log("BRIDGE git pull", (r.stdout+r.stderr).strip()[-300:])
+        ensure_bridge_repo(); log("BRIDGE sync",sync_bridge())
     except Exception as e: log("BRIDGE git pull error",e)
     return fetch_repo_packs()
 def write_status(state,detail=""):
@@ -436,7 +454,7 @@ def write_status(state,detail=""):
         st=load_state().get("completed",{})
         done=sum(len(v) for v in st.values())
         (EVIDENCE_OUT/"STATUS.json").write_text(json.dumps({
-            "operator":"v57","state":state,"detail":detail,
+            "operator":"v58","state":state,"detail":detail,
             "ts":datetime.datetime.now().isoformat(timespec="seconds"),
             "tasks_completed_total":done,
             "packs_waiting":sorted(p.name for p in PACKS_DIR.glob("*.json")) if PACKS_DIR.exists() else [],
@@ -456,6 +474,12 @@ def fetch_bridge_update():
         ver=str(spec.get("version",""))
         applied=ROOT/"applied-update-version.txt"
         if applied.exists() and applied.read_text().strip()==ver: return False
+        def _vn(v):
+            m=re.search(r"(\d+)",str(v)); return int(m.group(1)) if m else -1
+        if applied.exists() and _vn(ver)<=_vn(applied.read_text().strip()) and not spec.get("force"):
+            log("UPDATE RULE: refusing downgrade/equal",ver,"applied",applied.read_text().strip()); return False
+        for bad in ("Orchestrator.py","Pending.json"):
+            if (srcd/bad).exists(): log("PACKAGING RULE: capitalised duplicate ignored:",bad)
         UPDATE_DIR.mkdir(exist_ok=True)
         for f in spec.get("files",["orchestrator.py"]):
             if not (srcd/f).exists(): log("BRIDGE update missing file",f); return False
@@ -514,6 +538,23 @@ def bridge_loop():
     write_status("stopped"); return False
 
 
+FAIL_STATE=ROOT/"failure-memory.json"
+def _norm_task(n): return re.sub(r"lead\d+-","lead-",str(n))
+def record_failure(name):
+    try:
+        d=json.loads(FAIL_STATE.read_text()) if FAIL_STATE.exists() else {}
+        k=_norm_task(name); d[k]=d.get(k,0)+1; FAIL_STATE.write_text(json.dumps(d)); return d[k]
+    except Exception: return 0
+def clear_failures():
+    try: FAIL_STATE.write_text("{}")
+    except Exception: pass
+def lead_blocked():
+    try:
+        d=json.loads(FAIL_STATE.read_text()) if FAIL_STATE.exists() else {}
+        bad={k:v for k,v in d.items() if v>=2}
+        return bad
+    except Exception: return {}
+
 LEAD_STATE=ROOT/"lead-state.json"; MAX_LEAD_GENERATIONS=200
 def lead_pack():
     """Staff-lead autonomy: when packs run dry, staff author the next pack
@@ -521,6 +562,9 @@ def lead_pack():
     Capped generations so autonomy never becomes infinite junk."""
     try: _st=json.loads(LEAD_STATE.read_text()); gen=_st.get("generation",0)
     except Exception: _st={}; gen=0
+    _bad=lead_blocked()
+    if _bad:
+        log("FAILURE MEMORY: lead generation parked, same task failed twice:",_bad,"awaiting XO pack/update"); return None
     if time.time()-float(_st.get("last_lead_ts",0))<180:
         log("LEAD brake: last generation <180s ago, polling instead of rapid-fire"); return None
     if gen>=MAX_LEAD_GENERATIONS:
@@ -528,7 +572,7 @@ def lead_pack():
     gen+=1; LEAD_STATE.write_text(json.dumps({"generation":gen,"last_lead_ts":time.time()}))
     stamp=datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     pack={"name":f"LEAD GEN {gen}: finish-line tests, frontend, feeder consistency",
-      "goal":"FINISH-LINE: backend tests first, frontend panel/import UI second, one consistent feeder shortlist third. Acceptance markers use src-tauri/src/ paths. Allowed steps only: command with cargo/git status/log, scan_files, assert_count, replace_exact, write_file. No python steps, no type, no git ls-files/show. No spending/credentials/live money/signing/merge.",
+      "goal":"FINISH-LINE: backend tests first, frontend panel/import UI second, one consistent feeder shortlist third. PROOF RULES: cargo check is not proof; cargo test zero tests is FAIL; PASS requires diff plus acceptance evidence; same failure twice parks lead generation; operator version is not Sightline version; no operator feature work, product proof only. Acceptance markers use src-tauri/src/ paths. Allowed steps only: command with cargo/git status/log, scan_files, assert_count, replace_exact, write_file. No python steps, no type, no git ls-files/show. No spending/credentials/live money/signing/merge.",
       "human_gates":["feeder spending approval","live money","credentials","signing key management","merge to main"],
       "queue":[
         {"name":f"lead{gen}-cargo-check","task":{"name":"cargo check","workdir":str(REPO),"steps":[{"type":"command","name":"cargo check","argv":["cargo","check","--manifest-path","src-tauri/Cargo.toml"],"timeout":900}]},"git_publish":True},
@@ -753,6 +797,7 @@ def run_ai_item(phase, item, report):
             break
     report.append(f"- {name}: STOPPED after iterations - needs review. History: {history}")
     (ROOT/"DECISION-NEEDED.md").write_text("# Decision needed\n\n"+name+"\n\n"+json.dumps(history,indent=2),encoding="utf-8")
+    record_failure(name)
     log("NOTIFY",notify_phone("Sightline progress",name+" parked after iterations; continuing with next task. Detail in DECISION-NEEDED.md.",priority="low"))
     return "PARKED"
 
@@ -878,7 +923,7 @@ def run_phase(phase_path, cycle=1):
                     log("NOTIFY", notify_phone("Sightline milestone noted, continuing", str(item["milestone"]), priority="low"))
                 if item.get("git_publish"):
                     log("GIT", git_publish(f"bridge: {name}"))
-                mark_complete(phase["name"],item["name"],"PASS"); refresh_repo_map(); break
+                clear_failures(); mark_complete(phase["name"],item["name"],"PASS"); refresh_repo_map(); break
             if verdict.get("verdict") == "FAIL_REPAIRABLE" and repairs < MAX_REPAIRS \
                and verdict.get("repair_task"):
                 repairs += 1
@@ -890,6 +935,7 @@ def run_phase(phase_path, cycle=1):
                     break
                 name = f"{item['name']}-repair{repairs}"
                 continue
+            record_failure(item["name"])
             report.append("\nSTOPPED: needs human decision. See evidence in outbox.")
             (ROOT / "PHASE-REPORT.md").write_text("\n".join(report), encoding="utf-8")
             log("NOTIFY", notify_phone("Sightline decision needed", name + " stopped. See DECISION-NEEDED.md.", priority="urgent")); log("PHASE STOPPED at", name)
@@ -924,8 +970,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v57 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v57 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v58 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v58 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
