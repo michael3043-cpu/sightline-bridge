@@ -1,7 +1,7 @@
 {
-  "operator": "v60",
-  "ts": "2026-12-27T14:50:41",
-  "cycle": 1,
+  "operator": "v61",
+  "ts": "2026-12-27T14:54:15",
+  "cycle": 2,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -14,9 +14,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 3,
-    "backend-tests": 3,
-    "cargo-test-proof": 3,
+    "cargo-check": 6,
+    "backend-tests": 6,
+    "cargo-test-proof": 6,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
