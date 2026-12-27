@@ -1,6 +1,4 @@
 {
-  "version": "v58",
-  "files": [
-    "orchestrator.py"
-  ]
+  "version": "v60",
+  "files": ["orchestrator.py"]
 }
