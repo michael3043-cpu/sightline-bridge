@@ -1,14 +1,15 @@
 {
   "operator": "v43",
-  "state": "phase-done",
-  "detail": "entering bridge loop",
-  "ts": "2026-12-27T00:32:02",
+  "state": "pack-complete",
+  "detail": "00-lead-gen5-20261227-003207.json",
+  "ts": "2026-12-27T00:37:40",
   "tasks_completed_total": 11,
   "packs_waiting": [],
   "packs_done": [
     "00-lead-gen1-20261226-235826.json",
     "00-lead-gen2-20261227-000503.json",
     "00-lead-gen3-20261227-001031.json",
-    "00-lead-gen4-20261227-002123.json"
+    "00-lead-gen4-20261227-002123.json",
+    "00-lead-gen5-20261227-003207.json"
   ]
 }
