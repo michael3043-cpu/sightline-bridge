@@ -29,14 +29,23 @@ def heartbeat(force=False):
                 _old=json.loads(LOCK_FILE.read_text(encoding="utf-8-sig"))
                 if int(_old.get("pid",os.getpid()))!=os.getpid() and now-float(_old.get("heartbeat",0))<120: return
             except Exception: pass
-            LOCK_FILE.write_text(json.dumps({"pid":os.getpid(),"heartbeat":now,"version":"v43"}),encoding="utf-8")
+            LOCK_FILE.write_text(json.dumps({"pid":os.getpid(),"heartbeat":now,"version":"v48"}),encoding="utf-8")
         except Exception: pass
 def acquire_lock():
-    try:
-        old=json.loads(LOCK_FILE.read_text(encoding="utf-8-sig"))
-        if time.time()-float(old.get("heartbeat",0))<120 and int(old.get("pid",-1))!=os.getpid():
-            log("OPERATOR LOCK HELD by pid",old.get("pid")); return False
-    except Exception: pass
+    # Self-update restart (os.execv on Windows = new pid) inherits a fresh
+    # heartbeat from the old pid. Wait for it to go stale: a live holder
+    # refreshes every 10s and keeps the lock; a dead predecessor does not.
+    _deadline=time.time()+135
+    while True:
+        try:
+            old=json.loads(LOCK_FILE.read_text(encoding="utf-8-sig"))
+            if time.time()-float(old.get("heartbeat",0))<120 and int(old.get("pid",-1))!=os.getpid():
+                if time.time()<_deadline:
+                    log("OPERATOR LOCK held by pid",old.get("pid"),"waiting for stale heartbeat (restart handoff)")
+                    time.sleep(10); continue
+                log("OPERATOR LOCK HELD by pid",old.get("pid")); return False
+        except Exception: pass
+        break
     heartbeat(True)
     threading.Thread(target=lambda: [time.sleep(10) or heartbeat(True) for _ in iter(int,1)],daemon=True).start(); return True
 MAX_REPAIRS = 2
@@ -369,7 +378,7 @@ def write_status(state,detail=""):
         st=load_state().get("completed",{})
         done=sum(len(v) for v in st.values())
         (EVIDENCE_OUT/"STATUS.json").write_text(json.dumps({
-            "operator":"v47","state":state,"detail":detail,
+            "operator":"v48","state":state,"detail":detail,
             "ts":datetime.datetime.now().isoformat(timespec="seconds"),
             "tasks_completed_total":done,
             "packs_waiting":sorted(p.name for p in PACKS_DIR.glob("*.json")) if PACKS_DIR.exists() else [],
@@ -412,7 +421,7 @@ def bridge_loop():
         git_pull_packs()
         if fetch_bridge_update():
             log("BRIDGE restarting into updated operator")
-            os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
+            LOCK_FILE.unlink(missing_ok=True); os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
         write_status("polling"); log("BRIDGE",email_evidence())
         p=next_pack()
         if not p:
@@ -441,7 +450,7 @@ def bridge_loop():
             while not STOP_FLAG.exists():
                 time.sleep(120); git_pull_packs()
                 if fetch_bridge_update():
-                    os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
+                    LOCK_FILE.unlink(missing_ok=True); os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
                 if next_pack(): _churn=0; break
     write_status("stopped"); return False
 
@@ -842,19 +851,19 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v47 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v47 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v48 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v48 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
         if apply_self_update():
             log("BRIDGE restarting into updated operator")
-            os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
+            LOCK_FILE.unlink(missing_ok=True); os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
         if not acquire_lock(): sys.exit(2)
         git_pull_packs()
         if fetch_bridge_update():
             log("BRIDGE restarting into updated operator (startup)")
-            os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
+            LOCK_FILE.unlink(missing_ok=True); os.execv(sys.executable,[sys.executable,str(ROOT/"orchestrator.py")]+sys.argv[1:])
         fetch_repo_packs(); publish_evidence(); log("BRIDGE",bridge_publish("bridge: milestone evidence"))
         audit_hold()
         run_phase(sys.argv[1] if len(sys.argv) > 1 else ROOT / "phase.json")
