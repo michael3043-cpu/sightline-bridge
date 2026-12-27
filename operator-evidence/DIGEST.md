@@ -1,10 +1,10 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:19:23
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:22:15
 
 ===== STATUS.json =====
 {
   "operator": "v61",
-  "ts": "2026-12-27T15:19:23",
-  "cycle": 8,
+  "ts": "2026-12-27T15:22:15",
+  "cycle": 9,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -17,9 +17,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 24,
-    "backend-tests": 24,
-    "cargo-test-proof": 24,
+    "cargo-check": 27,
+    "backend-tests": 27,
+    "cargo-test-proof": 27,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
@@ -27,7 +27,7 @@
 }
 
 ===== PHASE-REPORT.md =====
-# Sightline v61 cycle 8 2026-12-27T15:17:49
+# Sightline v61 cycle 9 2026-12-27T15:21:25
 Gates parked for human: feeder spending, credentials, live money, signing, merge
 
 - feeder-restore: SKIP already PASS 2026-12-27T14:47:26
@@ -38,6 +38,15 @@ stdout:
 
 stderr:
     Checking sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error: expected `;`, found keyword `use`
+  --> src\db.rs:31:13
+   |
+31 |     Ok(conn)
+   |             ^ help: add `;` here
+...
+34 |     use std::sync::atomic::{AtomicU64, Ordering};
+   |     --- unexpected token
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -52,8 +61,20 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-For more information about this error, try `rustc --explain E0433`.
-error: could not compile `sightline` (lib) due to 2 previous errors
+error[E0308]: mismatched types
+ --> src\db.rs:8:32
+  |
+8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
+  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
+  |        |
+  |        implicitly returns `()` as its body has no tail or `return` expression
+  |
+  = note:   expected enum `Result<Connection, std::string::String>`
+          found unit type `()`
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `sightline` (lib) due to 4 previous errors
 
 ```
 - cargo-check: FAIL attempt 2
@@ -63,6 +84,15 @@ stdout:
 
 stderr:
     Checking sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error: expected `;`, found keyword `use`
+  --> src\db.rs:31:13
+   |
+31 |     Ok(conn)
+   |             ^ help: add `;` here
+...
+34 |     use std::sync::atomic::{AtomicU64, Ordering};
+   |     --- unexpected token
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -77,8 +107,20 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-For more information about this error, try `rustc --explain E0433`.
-error: could not compile `sightline` (lib) due to 2 previous errors
+error[E0308]: mismatched types
+ --> src\db.rs:8:32
+  |
+8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
+  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
+  |        |
+  |        implicitly returns `()` as its body has no tail or `return` expression
+  |
+  = note:   expected enum `Result<Connection, std::string::String>`
+          found unit type `()`
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `sightline` (lib) due to 4 previous errors
 
 ```
 - cargo-check: FAIL attempt 3
@@ -88,6 +130,15 @@ stdout:
 
 stderr:
     Checking sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error: expected `;`, found keyword `use`
+  --> src\db.rs:31:13
+   |
+31 |     Ok(conn)
+   |             ^ help: add `;` here
+...
+34 |     use std::sync::atomic::{AtomicU64, Ordering};
+   |     --- unexpected token
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -102,8 +153,20 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-For more information about this error, try `rustc --explain E0433`.
-error: could not compile `sightline` (lib) due to 2 previous errors
+error[E0308]: mismatched types
+ --> src\db.rs:8:32
+  |
+8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
+  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
+  |        |
+  |        implicitly returns `()` as its body has no tail or `return` expression
+  |
+  = note:   expected enum `Result<Connection, std::string::String>`
+          found unit type `()`
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `sightline` (lib) due to 4 previous errors
 
 ```
 - cargo-check: PARKED after 3 attempts, continuing to next task
@@ -121,53 +184,53 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1128:108
+    --> src\db.rs:1127:108
      |
-1128 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
      |
 note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
-    --> src\db.rs:39:5
+    --> src\db.rs:38:5
      |
-  39 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1128:134
+    --> src\db.rs:1127:134
      |
-1128 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 514 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 514 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1243:106
+    --> src\db.rs:1242:106
      |
-1243 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
      |
 note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
-    --> src\db.rs:39:5
+    --> src\db.rs:38:5
      |
-  39 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1243:132
+    --> src\db.rs:1242:132
      |
-1243 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 514 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 514 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 For more information about this error, try `rustc --explain E0433`.
@@ -179,6 +242,96 @@ error: could not compile `sightline` (lib test) due to 7 previous errors
 
 ```
 - backend-tests: FAIL attempt 2
+```
+rs:1123:108
+     |
+1123 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+     |                                                 ^^^^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find type `Ordering` in this scope
+    --> src\db.rs:1123:134
+     |
+1123 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+     |                                              ^^^^^^^^ use of undeclared type `Ordering`
+     |
+help: consider importing one of these enums
+     |
+ 509 +     use std::cmp::Ordering;
+     |
+ 509 +     use std::sync::atomic::Ordering;
+     |
+
+error[E0425]: cannot find value `TEST_COUNTER` in this scope
+    --> src\db.rs:1238:106
+     |
+1238 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+     |                                                 ^^^^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find type `Ordering` in this scope
+    --> src\db.rs:1238:132
+     |
+1238 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+     |                                              ^^^^^^^^ use of undeclared type `Ordering`
+     |
+help: consider importing one of these enums
+     |
+ 509 +     use std::cmp::Ordering;
+     |
+ 509 +     use std::sync::atomic::Ordering;
+     |
+
+warning: cannot test inner items
+  --> src\db.rs:45:5
+   |
+45 |     #[test]
+   |     ^^^^^^^
+   |
+   = note: `#[warn(unnameable_test_items)]` on by default
+
+warning: cannot test inner items
+  --> src\db.rs:66:5
+   |
+66 |     #[test]
+   |     ^^^^^^^
+
+warning: cannot test inner items
+  --> src\db.rs:92:5
+   |
+92 |     #[test]
+   |     ^^^^^^^
+
+error[E0308]: mismatched types
+ --> src\db.rs:8:32
+  |
+8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
+  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
+  |        |
+  |        implicitly returns `()` as its body has no tail or `return` expression
+  |
+  = note:   expected enum `Result<Connection, std::string::String>`
+          found unit type `()`
+
+error[E0308]: mismatched types
+ --> src\db.rs:8:32
+  |
+8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
+  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
+  |        |
+  |        implicitly returns `()` as its body has no tail or `return` expression
+  |
+  = note:   expected enum `Result<rusqlite::Connection, std::string::String>`
+          found unit type `()`
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `sightline` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+Some errors have detailed explanations: E0308, E0425, E0428, E0433.
+warning: `sightline` (lib test) generated 3 warnings
+error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warnings emitted
+
+```
+- backend-tests: FAIL attempt 3
 ```
 
    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `__tauri_command_name_app_diagnostics` in `db`
@@ -192,53 +345,53 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1128:108
+    --> src\db.rs:1127:108
      |
-1128 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
      |
 note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
-    --> src\db.rs:39:5
+    --> src\db.rs:38:5
      |
-  39 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1128:134
+    --> src\db.rs:1127:134
      |
-1128 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 514 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 514 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1243:106
+    --> src\db.rs:1242:106
      |
-1243 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
      |
 note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
-    --> src\db.rs:39:5
+    --> src\db.rs:38:5
      |
-  39 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1243:132
+    --> src\db.rs:1242:132
      |
-1243 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 514 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 514 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 For more information about this error, try `rustc --explain E0433`.
@@ -249,363 +402,218 @@ For more information about an error, try `rustc --explain E0425`.
 error: could not compile `sightline` (lib test) due to 7 previous errors
 
 ```
-- backend-tests: FAIL attempt 3
-```
- &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<Connection, std::string::String>`
-          found unit type `()`
-
-error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1124:108
-     |
-1124 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
-     |                                                 ^^^^^^^^^^^^ not found in this scope
-
-error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1124:134
-     |
-1124 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
-     |                                              ^^^^^^^^ use of undeclared type `Ordering`
-     |
-help: consider importing one of these enums
-     |
- 510 +     use std::cmp::Ordering;
-     |
- 510 +     use std::sync::atomic::Ordering;
-     |
-
-error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1239:106
-     |
-1239 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
-     |                                                 ^^^^^^^^^^^^ not found in this scope
-
-error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1239:132
-     |
-1239 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
-     |                                              ^^^^^^^^ use of undeclared type `Ordering`
-     |
-help: consider importing one of these enums
-     |
- 510 +     use std::cmp::Ordering;
-     |
- 510 +     use std::sync::atomic::Ordering;
-     |
-
-warning: cannot test inner items
-  --> src\db.rs:46:5
-   |
-46 |     #[test]
-   |     ^^^^^^^
-   |
-   = note: `#[warn(unnameable_test_items)]` on by default
-
-warning: cannot test inner items
-  --> src\db.rs:67:5
-   |
-67 |     #[test]
-   |     ^^^^^^^
-
-warning: cannot test inner items
-  --> src\db.rs:93:5
-   |
-93 |     #[test]
-   |     ^^^^^^^
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<rusqlite::Connection, std::string::String>`
-          found unit type `()`
-
-Some errors have detailed explanations: E0308, E0433.
-For more information about an error, try `rustc --explain E0308`.
-error: could not compile `sightline` (lib) due to 4 previous errors
-warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0308, E0425, E0428, E0433.
-warning: `sightline` (lib test) generated 3 warnings
-error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warnings emitted
-
-```
 - backend-tests: PARKED after 3 attempts, continuing to next task
 - cargo-test-proof: FAIL attempt 1
 ```
-rs:1124:108
+
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `__tauri_command_name_app_diagnostics` in `db`
+   |
+   = note: this error originates in the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
+  --> src\lib.rs:36:243
+   |
+36 | ...w, db::records_import_apply, db::app_diagnostics])
+   |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
+
+error[E0425]: cannot find value `TEST_COUNTER` in this scope
+    --> src\db.rs:1127:108
      |
-1124 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1124:134
+    --> src\db.rs:1127:134
      |
-1124 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1239:106
+    --> src\db.rs:1242:106
      |
-1239 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1239:132
+    --> src\db.rs:1242:132
      |
-1239 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
-warning: cannot test inner items
-  --> src\db.rs:46:5
-   |
-46 |     #[test]
-   |     ^^^^^^^
-   |
-   = note: `#[warn(unnameable_test_items)]` on by default
-
-warning: cannot test inner items
-  --> src\db.rs:67:5
-   |
-67 |     #[test]
-   |     ^^^^^^^
-
-warning: cannot test inner items
-  --> src\db.rs:93:5
-   |
-93 |     #[test]
-   |     ^^^^^^^
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<Connection, std::string::String>`
-          found unit type `()`
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<rusqlite::Connection, std::string::String>`
-          found unit type `()`
-
-Some errors have detailed explanations: E0308, E0433.
-For more information about an error, try `rustc --explain E0308`.
-error: could not compile `sightline` (lib) due to 4 previous errors
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0308, E0425, E0428, E0433.
-warning: `sightline` (lib test) generated 3 warnings
-error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warnings emitted
+Some errors have detailed explanations: E0425, E0428, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `sightline` (lib test) due to 7 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 2
 ```
-rs:1124:108
+
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `__tauri_command_name_app_diagnostics` in `db`
+   |
+   = note: this error originates in the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
+  --> src\lib.rs:36:243
+   |
+36 | ...w, db::records_import_apply, db::app_diagnostics])
+   |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
+
+error[E0425]: cannot find value `TEST_COUNTER` in this scope
+    --> src\db.rs:1127:108
      |
-1124 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1124:134
+    --> src\db.rs:1127:134
      |
-1124 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1239:106
+    --> src\db.rs:1242:106
      |
-1239 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1239:132
+    --> src\db.rs:1242:132
      |
-1239 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
-warning: cannot test inner items
-  --> src\db.rs:46:5
-   |
-46 |     #[test]
-   |     ^^^^^^^
-   |
-   = note: `#[warn(unnameable_test_items)]` on by default
-
-warning: cannot test inner items
-  --> src\db.rs:67:5
-   |
-67 |     #[test]
-   |     ^^^^^^^
-
-warning: cannot test inner items
-  --> src\db.rs:93:5
-   |
-93 |     #[test]
-   |     ^^^^^^^
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<Connection, std::string::String>`
-          found unit type `()`
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<rusqlite::Connection, std::string::String>`
-          found unit type `()`
-
-Some errors have detailed explanations: E0308, E0433.
-For more information about an error, try `rustc --explain E0308`.
-error: could not compile `sightline` (lib) due to 4 previous errors
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0308, E0425, E0428, E0433.
-warning: `sightline` (lib test) generated 3 warnings
-error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warnings emitted
+Some errors have detailed explanations: E0425, E0428, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `sightline` (lib test) due to 7 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 3
 ```
-rs:1124:108
+
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `__tauri_command_name_app_diagnostics` in `db`
+   |
+   = note: this error originates in the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
+  --> src\lib.rs:36:243
+   |
+36 | ...w, db::records_import_apply, db::app_diagnostics])
+   |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
+
+error[E0425]: cannot find value `TEST_COUNTER` in this scope
+    --> src\db.rs:1127:108
      |
-1124 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...ightline_meta_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1124:134
+    --> src\db.rs:1127:134
      |
-1124 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1127 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
 error[E0425]: cannot find value `TEST_COUNTER` in this scope
-    --> src\db.rs:1239:106
+    --> src\db.rs:1242:106
      |
-1239 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ..."sightline_bk_{}_{}.db", std::process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                                 ^^^^^^^^^^^^ not found in this scope
+     |
+note: static `crate::db::tests::TEST_COUNTER` exists but is inaccessible
+    --> src\db.rs:38:5
+     |
+  38 |     static TEST_COUNTER: AtomicU64 = AtomicU64::new(0);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
 
 error[E0433]: cannot find type `Ordering` in this scope
-    --> src\db.rs:1239:132
+    --> src\db.rs:1242:132
      |
-1239 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
+1242 | ...:process::id(), TEST_COUNTER.fetch_add(1, Ordering::SeqCst)));
      |                                              ^^^^^^^^ use of undeclared type `Ordering`
      |
 help: consider importing one of these enums
      |
- 510 +     use std::cmp::Ordering;
+ 513 +     use std::cmp::Ordering;
      |
- 510 +     use std::sync::atomic::Ordering;
+ 513 +     use std::sync::atomic::Ordering;
      |
 
-warning: cannot test inner items
-  --> src\db.rs:46:5
-   |
-46 |     #[test]
-   |     ^^^^^^^
-   |
-   = note: `#[warn(unnameable_test_items)]` on by default
-
-warning: cannot test inner items
-  --> src\db.rs:67:5
-   |
-67 |     #[test]
-   |     ^^^^^^^
-
-warning: cannot test inner items
-  --> src\db.rs:93:5
-   |
-93 |     #[test]
-   |     ^^^^^^^
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<Connection, std::string::String>`
-          found unit type `()`
-
-error[E0308]: mismatched types
- --> src\db.rs:8:32
-  |
-8 | pub fn init(path: &PathBuf) -> Result<Connection, String> {
-  |        ----                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Connection, String>`, found `()`
-  |        |
-  |        implicitly returns `()` as its body has no tail or `return` expression
-  |
-  = note:   expected enum `Result<rusqlite::Connection, std::string::String>`
-          found unit type `()`
-
-Some errors have detailed explanations: E0308, E0433.
-For more information about an error, try `rustc --explain E0308`.
-error: could not compile `sightline` (lib) due to 4 previous errors
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0308, E0425, E0428, E0433.
-warning: `sightline` (lib test) generated 3 warnings
-error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warnings emitted
+Some errors have detailed explanations: E0425, E0428, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `sightline` (lib test) due to 7 previous errors
 
 ```
 - cargo-test-proof: PARKED after 3 attempts, continuing to next task
@@ -616,28 +624,6 @@ error: could not compile `sightline` (lib test) due to 9 previous errors; 3 warn
 Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T14:57:38 RUN backend-tests attempt 2
-2026-12-27T14:58:02 VERDICT backend-tests FAIL attempt 2
-2026-12-27T14:58:02 RUN backend-tests attempt 3
-2026-12-27T14:58:19 VERDICT backend-tests FAIL attempt 3
-2026-12-27T14:58:19 RUN cargo-test-proof attempt 1
-2026-12-27T14:58:21 VERDICT cargo-test-proof FAIL attempt 1
-2026-12-27T14:58:21 RUN cargo-test-proof attempt 2
-2026-12-27T14:58:22 VERDICT cargo-test-proof FAIL attempt 2
-2026-12-27T14:58:22 RUN cargo-test-proof attempt 3
-2026-12-27T14:58:23 VERDICT cargo-test-proof FAIL attempt 3
-2026-12-27T14:58:25 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
-   776a46a..f1500d1  main -> main
-2026-12-27T14:58:25 idle, polling in 120 s
-2026-12-27T15:00:26 BRIDGE pull 0 Already up to date.
-2026-12-27T15:00:26 RUN cargo-check attempt 1
-2026-12-27T15:00:27 VERDICT cargo-check FAIL attempt 1
-2026-12-27T15:00:27 RUN cargo-check attempt 2
-2026-12-27T15:00:27 VERDICT cargo-check FAIL attempt 2
-2026-12-27T15:00:27 RUN cargo-check attempt 3
-2026-12-27T15:00:28 VERDICT cargo-check FAIL attempt 3
-2026-12-27T15:00:28 RUN backend-tests attempt 1
-2026-12-27T15:00:58 VERDICT backend-tests FAIL attempt 1
 2026-12-27T15:00:58 RUN backend-tests attempt 2
 2026-12-27T15:01:18 VERDICT backend-tests FAIL attempt 2
 2026-12-27T15:01:18 RUN backend-tests attempt 3
@@ -736,3 +722,25 @@ Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 2026-12-27T15:19:22 VERDICT cargo-test-proof FAIL attempt 2
 2026-12-27T15:19:22 RUN cargo-test-proof attempt 3
 2026-12-27T15:19:23 VERDICT cargo-test-proof FAIL attempt 3
+2026-12-27T15:19:25 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
+   b71e353..4228d21  main -> main
+2026-12-27T15:19:25 idle, polling in 120 s
+2026-12-27T15:21:25 BRIDGE pull 0 Already up to date.
+2026-12-27T15:21:25 RUN cargo-check attempt 1
+2026-12-27T15:21:26 VERDICT cargo-check FAIL attempt 1
+2026-12-27T15:21:26 RUN cargo-check attempt 2
+2026-12-27T15:21:27 VERDICT cargo-check FAIL attempt 2
+2026-12-27T15:21:27 RUN cargo-check attempt 3
+2026-12-27T15:21:28 VERDICT cargo-check FAIL attempt 3
+2026-12-27T15:21:28 RUN backend-tests attempt 1
+2026-12-27T15:21:40 VERDICT backend-tests FAIL attempt 1
+2026-12-27T15:21:40 RUN backend-tests attempt 2
+2026-12-27T15:21:59 VERDICT backend-tests FAIL attempt 2
+2026-12-27T15:21:59 RUN backend-tests attempt 3
+2026-12-27T15:22:10 VERDICT backend-tests FAIL attempt 3
+2026-12-27T15:22:10 RUN cargo-test-proof attempt 1
+2026-12-27T15:22:12 VERDICT cargo-test-proof FAIL attempt 1
+2026-12-27T15:22:12 RUN cargo-test-proof attempt 2
+2026-12-27T15:22:13 VERDICT cargo-test-proof FAIL attempt 2
+2026-12-27T15:22:13 RUN cargo-test-proof attempt 3
+2026-12-27T15:22:15 VERDICT cargo-test-proof FAIL attempt 3
