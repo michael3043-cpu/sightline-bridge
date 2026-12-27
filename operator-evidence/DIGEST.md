@@ -1,11 +1,11 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T12:29:59
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T12:40:04
 
 ===== STATUS.json =====
 {
   "operator": "v58",
   "state": "polling",
   "detail": "",
-  "ts": "2026-12-27T12:29:59",
+  "ts": "2026-12-27T12:40:04",
   "tasks_completed_total": 160,
   "packs_waiting": [],
   "packs_done": [
@@ -289,31 +289,6 @@ Goal: FINISH-LINE: backend tests first, frontend panel/import UI second, one con
 
 STOPPED: needs human decision. See evidence in outbox.
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T12:00:19 VERDICT lead83-cargo-test-proof FAIL_STOP - authored deterministic task; model judge/repair bypassed
-2026-12-27T12:00:20 NOTIFY sent (200)
-2026-12-27T12:00:20 PHASE STOPPED at lead83-cargo-test-proof
-2026-12-27T12:00:20 BRIDGE evidence published to repo operator-evidence 20261227-120020
-2026-12-27T12:00:22 BRIDGE digest written for bot workflow issue
-2026-12-27T12:00:22 BRIDGE push ok branch 'main' set up to track 'origin/main'.
-To https://github.com/michael3043-cpu/sightline-bridge.git
-   4bb2041..cc4eced  HEAD -> main | evidence digest written (bot workflow will issue+assign)
-2026-12-27T12:00:23 BRIDGE git pull Already up to date.
-2026-12-27T12:00:23 BRIDGE update fetched from repo, version v58
-2026-12-27T12:00:23 BRIDGE self-update applied v58 backup C:\Sightline-Staff\bridge\backup-selfupdate-20261227-120023
-2026-12-27T12:00:23 BRIDGE evidence published to repo operator-evidence 20261227-120023
-2026-12-27T12:00:25 BRIDGE push ok branch 'main' set up to track 'origin/main'.
-To https://github.com/michael3043-cpu/sightline-bridge.git
-   cc4eced..b84fc0c  HEAD -> main | evidence digest throttled (<10m, queued)
-2026-12-27T12:00:25 BRIDGE restarting into updated operator
-2026-12-27T12:00:26 BRIDGE sync in-sync
-2026-12-27T12:00:26 BRIDGE evidence published to repo operator-evidence 20261227-120026
-2026-12-27T12:00:26 BRIDGE sync in-sync
-2026-12-27T12:00:28 BRIDGE push ok branch 'main' set up to track 'origin/main'.
-To https://github.com/michael3043-cpu/sightline-bridge.git
-   b84fc0c..d4034e9  HEAD -> main | evidence digest throttled (<10m, queued)
-2026-12-27T12:00:28 PHASE START CAMPAIGN 1H: compile proof, verify, panel, feature audit, feeder gate - Pack A: 70e deterministic main.rs rewrite + cargo check --all-targets + test; 71/72 verify; 74 panel extraction with load marker; 75 verify; 77 read-only FEATURE-STATUS.md audit; 76 feeder gate. UTF-8 subprocess hardening in operator+bridge. No spending/credentials/live money/signing/merge.
-2026-12-27T12:00:28 NOTIFY notify suppressed (low)
-2026-12-27T12:00:29 RESUME SKIP completed 70e-main-rs-repair
 2026-12-27T12:00:29 RESUME SKIP completed 71-verify-state
 2026-12-27T12:00:29 RESUME SKIP completed 72-verify-signing-m2
 2026-12-27T12:00:29 RESUME SKIP completed 74-extract-panel
@@ -489,3 +464,28 @@ To https://github.com/michael3043-cpu/sightline-bridge.git
 2026-12-27T12:27:58 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
 2026-12-27T12:27:58 BRIDGE idle, polling GitHub again in 120s
 2026-12-27T12:29:59 BRIDGE sync in-sync
+2026-12-27T12:29:59 BRIDGE digest written for bot workflow issue
+2026-12-27T12:29:59 BRIDGE evidence digest written (bot workflow will issue+assign)
+2026-12-27T12:29:59 BRIDGE sync in-sync
+2026-12-27T12:30:01 BRIDGE push ok branch 'main' set up to track 'origin/main'.
+To https://github.com/michael3043-cpu/sightline-bridge.git
+   8cf4aae..1a59697  HEAD -> main | evidence deduped
+2026-12-27T12:30:01 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:30:01 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:32:02 BRIDGE sync in-sync
+2026-12-27T12:32:02 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:32:02 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:32:02 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:34:02 BRIDGE sync in-sync
+2026-12-27T12:34:02 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:34:02 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:34:02 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:36:03 BRIDGE sync in-sync
+2026-12-27T12:36:03 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:36:03 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:36:03 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:38:03 BRIDGE sync in-sync
+2026-12-27T12:38:03 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:38:03 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:38:03 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:40:04 BRIDGE sync in-sync
