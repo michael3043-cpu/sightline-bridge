@@ -1,11 +1,11 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T12:50:09
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T13:00:16
 
 ===== STATUS.json =====
 {
   "operator": "v58",
   "state": "polling",
   "detail": "",
-  "ts": "2026-12-27T12:50:09",
+  "ts": "2026-12-27T13:00:16",
   "tasks_completed_total": 160,
   "packs_waiting": [],
   "packs_done": [
@@ -289,31 +289,6 @@ Goal: FINISH-LINE: backend tests first, frontend panel/import UI second, one con
 
 STOPPED: needs human decision. See evidence in outbox.
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T12:00:41 NOTIFY notify suppressed (low)
-2026-12-27T12:00:42 RUN lead84-cargo-check
-2026-12-27T12:00:43 VERDICT lead84-cargo-check PASS - authored deterministic task; model judge/repair bypassed
-2026-12-27T12:00:43 NOTIFY notify suppressed (low)
-2026-12-27T12:00:43 GIT nothing to commit
-2026-12-27T12:00:43 AI-EDIT lead84-feeder-consistency iteration 1/6
-2026-12-27T12:00:53 AI-EDIT lead84-feeder-consistency iteration 2/6
-2026-12-27T12:01:06 AI-EDIT lead84-feeder-consistency iteration 3/6
-2026-12-27T12:01:31 VERDICT lead84-feeder-consistency PASS - All structured steps passed.
-2026-12-27T12:01:31 NOTIFY notify suppressed (low)
-2026-12-27T12:01:32 GIT pushed
-2026-12-27T12:01:33 AI-EDIT lead84-feature-audit iteration 1/6
-2026-12-27T12:01:49 AI-EDIT lead84-feature-audit iteration 2/6
-2026-12-27T12:02:08 AI-EDIT lead84-feature-audit iteration 3/6
-2026-12-27T12:02:33 VERDICT lead84-feature-audit PASS - All structured steps passed.
-2026-12-27T12:02:33 NOTIFY notify suppressed (low)
-2026-12-27T12:02:34 GIT pushed
-2026-12-27T12:02:35 AI-EDIT lead84-backend-tests iteration 1/8
-2026-12-27T12:03:33 AI-EDIT lead84-backend-tests iteration 2/8
-2026-12-27T12:05:24 AI-EDIT lead84-backend-tests iteration 3/8
-2026-12-27T12:06:11 AI-EDIT lead84-backend-tests iteration 4/8
-2026-12-27T12:08:17 VERDICT lead84-backend-tests FAIL_REPAIRABLE - Structured step failure in evidence.
-2026-12-27T12:08:17 NOTIFY notify suppressed (low)
-2026-12-27T12:08:17 AI-EDIT lead84-backend-tests iteration 5/8
-2026-12-27T12:09:16 VERDICT lead84-backend-tests PASS - All structured steps passed.
 2026-12-27T12:09:16 NOTIFY notify suppressed (low)
 2026-12-27T12:09:17 GIT nothing to commit
 2026-12-27T12:09:17 AI-EDIT lead84-frontend-panel iteration 1/8
@@ -489,3 +464,28 @@ To https://github.com/michael3043-cpu/sightline-bridge.git
 2026-12-27T12:48:09 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
 2026-12-27T12:48:09 BRIDGE idle, polling GitHub again in 120s
 2026-12-27T12:50:09 BRIDGE sync in-sync
+2026-12-27T12:50:09 BRIDGE digest written for bot workflow issue
+2026-12-27T12:50:09 BRIDGE evidence digest written (bot workflow will issue+assign)
+2026-12-27T12:50:10 BRIDGE sync in-sync
+2026-12-27T12:50:12 BRIDGE push ok branch 'main' set up to track 'origin/main'.
+To https://github.com/michael3043-cpu/sightline-bridge.git
+   ae0f269..7376fcd  HEAD -> main | evidence deduped
+2026-12-27T12:50:12 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:50:12 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:52:12 BRIDGE sync in-sync
+2026-12-27T12:52:12 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:52:12 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:52:12 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:54:13 BRIDGE sync in-sync
+2026-12-27T12:54:14 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:54:14 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:54:14 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:56:14 BRIDGE sync in-sync
+2026-12-27T12:56:14 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:56:14 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:56:14 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T12:58:15 BRIDGE sync in-sync
+2026-12-27T12:58:15 BRIDGE evidence digest throttled (<10m, queued)
+2026-12-27T12:58:15 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
+2026-12-27T12:58:15 BRIDGE idle, polling GitHub again in 120s
+2026-12-27T13:00:16 BRIDGE sync in-sync
