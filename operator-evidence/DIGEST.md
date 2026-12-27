@@ -1,10 +1,10 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T14:58:23
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:01:49
 
 ===== STATUS.json =====
 {
   "operator": "v61",
-  "ts": "2026-12-27T14:58:23",
-  "cycle": 3,
+  "ts": "2026-12-27T15:01:49",
+  "cycle": 4,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -17,9 +17,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 9,
-    "backend-tests": 9,
-    "cargo-test-proof": 9,
+    "cargo-check": 12,
+    "backend-tests": 12,
+    "cargo-test-proof": 12,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
@@ -27,7 +27,7 @@
 }
 
 ===== PHASE-REPORT.md =====
-# Sightline v61 cycle 3 2026-12-27T14:56:17
+# Sightline v61 cycle 4 2026-12-27T15:00:26
 Gates parked for human: feeder spending, credentials, live money, signing, merge
 
 - feeder-restore: SKIP already PASS 2026-12-27T14:47:26
@@ -109,7 +109,7 @@ error: could not compile `sightline` (lib) due to 2 previous errors
 - cargo-check: PARKED after 3 attempts, continuing to next task
 - backend-tests: FAIL attempt 1
 ```
-", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}, {"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}, {"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -161,7 +161,7 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 ```
 - backend-tests: FAIL attempt 2
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
+[]
 verify exit=101
 stdout:
 
@@ -213,7 +213,7 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 ```
 - backend-tests: FAIL attempt 3
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": true, "detail": "replaced exactly once"}]
+[{"step": "replace_exact", "file": "src-tauri/src/feeder.rs", "ok": true, "detail": "replaced exactly once"}]
 verify exit=101
 stdout:
 
@@ -233,34 +233,10 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
-error: could not compile `sightline` (lib test) due to 3 previous errors
+error: could not compile `sightline` (lib test) due to 2 previous errors
 
 ```
 - backend-tests: PARKED after 3 attempts, continuing to next task
@@ -285,34 +261,10 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
-error: could not compile `sightline` (lib test) due to 3 previous errors
+error: could not compile `sightline` (lib test) due to 2 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 2
@@ -336,34 +288,10 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
-error: could not compile `sightline` (lib test) due to 3 previous errors
+error: could not compile `sightline` (lib test) due to 2 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 3
@@ -387,34 +315,10 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
-error: could not compile `sightline` (lib test) due to 3 previous errors
+error: could not compile `sightline` (lib test) due to 2 previous errors
 
 ```
 - cargo-test-proof: PARKED after 3 attempts, continuing to next task
@@ -425,28 +329,6 @@ error: could not compile `sightline` (lib test) due to 3 previous errors
 Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 
 ===== ORCHESTRATOR LOG TAIL =====
-To https://github.com/michael3043-cpu/sightline-bridge.git
-   aa931df..8e7dab8  HEAD -> main | evidence deduped
-2026-12-27T14:41:21 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:41:21 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:43:21 BRIDGE sync in-sync
-2026-12-27T14:43:21 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:43:21 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:43:21 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:45:22 BRIDGE sync in-sync
-2026-12-27T14:45:22 BRIDGE evidence digest throttled (<10m, queued)
-2026-12-27T14:45:22 FAILURE MEMORY: lead generation parked, same task failed twice: {'lead-cargo-check': 2} awaiting XO pack/update
-2026-12-27T14:45:22 BRIDGE idle, polling GitHub again in 120s
-2026-12-27T14:47:22 BRIDGE sync ff 8..a60981f
-Fast-forward
- operator-update/orchestrator.py | 1258 +++++++++------------------------------
- operator-update/pending.json    |    6 +-
- 2 files changed, 288 insertions(+), 976 deletions(-)
-2026-12-27T14:47:22 PACKAGING RULE: capitalised duplicate ignored: Orchestrator.py
-2026-12-27T14:47:22 PACKAGING RULE: capitalised duplicate ignored: Pending.json
-2026-12-27T14:47:22 BRIDGE update fetched from repo, version v60
-2026-12-27T14:47:23 BRIDGE self-update applied v60 backup C:\Sightline-Staff\bridge\backup-selfupdate-20261227-144722
-2026-12-27T14:47:23 BRIDGE evidence published to repo operator-evidence 20261227-144723
 2026-12-27T14:47:23 BRIDGE sync in-sync
 2026-12-27T14:47:25 BRIDGE push ok branch 'main' set up to track 'origin/main'.
 To https://github.com/michael3043-cpu/sightline-bridge.git
@@ -545,3 +427,25 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 2026-12-27T14:58:22 VERDICT cargo-test-proof FAIL attempt 2
 2026-12-27T14:58:22 RUN cargo-test-proof attempt 3
 2026-12-27T14:58:23 VERDICT cargo-test-proof FAIL attempt 3
+2026-12-27T14:58:25 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
+   776a46a..f1500d1  main -> main
+2026-12-27T14:58:25 idle, polling in 120 s
+2026-12-27T15:00:26 BRIDGE pull 0 Already up to date.
+2026-12-27T15:00:26 RUN cargo-check attempt 1
+2026-12-27T15:00:27 VERDICT cargo-check FAIL attempt 1
+2026-12-27T15:00:27 RUN cargo-check attempt 2
+2026-12-27T15:00:27 VERDICT cargo-check FAIL attempt 2
+2026-12-27T15:00:27 RUN cargo-check attempt 3
+2026-12-27T15:00:28 VERDICT cargo-check FAIL attempt 3
+2026-12-27T15:00:28 RUN backend-tests attempt 1
+2026-12-27T15:00:58 VERDICT backend-tests FAIL attempt 1
+2026-12-27T15:00:58 RUN backend-tests attempt 2
+2026-12-27T15:01:18 VERDICT backend-tests FAIL attempt 2
+2026-12-27T15:01:18 RUN backend-tests attempt 3
+2026-12-27T15:01:46 VERDICT backend-tests FAIL attempt 3
+2026-12-27T15:01:46 RUN cargo-test-proof attempt 1
+2026-12-27T15:01:47 VERDICT cargo-test-proof FAIL attempt 1
+2026-12-27T15:01:47 RUN cargo-test-proof attempt 2
+2026-12-27T15:01:48 VERDICT cargo-test-proof FAIL attempt 2
+2026-12-27T15:01:48 RUN cargo-test-proof attempt 3
+2026-12-27T15:01:49 VERDICT cargo-test-proof FAIL attempt 3
