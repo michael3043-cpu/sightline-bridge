@@ -299,6 +299,48 @@ def next_pack():
         return packs[0] if packs else None
     except Exception as e: log("next_pack error",e); return None
 
+
+def catchup_section():
+    """One-time frozen snapshot of everything missed while evidence lane was
+    down, emitted one ~30k chunk per digest until exhausted. Never raises."""
+    try:
+        snap=ROOT/"catchup-snapshot.txt"; idx_file=ROOT/"catchup-index.txt"
+        if not snap.exists():
+            out=["CATCHUP SNAPSHOT "+datetime.datetime.now().isoformat(timespec="seconds")]
+            def run(cwd,*a):
+                try: return subprocess.run(a,cwd=cwd,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=120).stdout
+                except Exception as e: return f"error: {e}"
+            out.append("\n===== GIT LOG -100 =====\n"+run(REPO,"git","log","--oneline","-100"))
+            out.append("\n===== GIT STATUS =====\n"+run(REPO,"git","status","--short"))
+            out.append("\n===== GIT DIFF STAT =====\n"+run(REPO,"git","diff","--stat"))
+            inv=[]
+            for f in run(REPO,"git","ls-files").splitlines():
+                p=REPO/f
+                try: inv.append(f"{p.stat().st_size}\t{f}")
+                except Exception: inv.append(f"?\t{f}")
+            out.append("\n===== FILE INVENTORY (bytes, path) =====\n"+"\n".join(inv))
+            for name,base in [("MILESTONE-REPORT.md",REPO),("FEEDER-DECISION.md",REPO),("FEATURE-STATUS.md",REPO),("DECISION-NEEDED.md",ROOT),("PHASE-REPORT.md",ROOT)]:
+                p=base/name
+                if p.exists(): out.append(f"\n===== FULL {name} =====\n"+p.read_text(encoding="utf-8",errors="replace"))
+            if PACKS_DONE.exists(): out.append("\n===== PACKS DONE =====\n"+"\n".join(sorted(x.name for x in PACKS_DONE.glob("*.json"))))
+            if LOG.exists(): out.append("\n===== FULL ORCHESTRATOR LOG =====\n"+LOG.read_text(encoding="utf-8",errors="replace"))
+            snap.write_text("\n".join(out),encoding="utf-8"); idx_file.write_text("0",encoding="utf-8")
+        text=snap.read_text(encoding="utf-8",errors="replace")
+        idx=int(idx_file.read_text().strip() or 0) if idx_file.exists() else 0
+        chunk=text[idx*30000:(idx+1)*30000]
+        if not chunk: return "",False
+        total=(len(text)+29999)//30000
+        return f"\n===== CATCHUP PART {idx+1}/{total} =====\n"+chunk,True
+    except Exception as e:
+        return f"\n===== CATCHUP ERROR {e} =====\n",False
+
+def catchup_advance():
+    try:
+        idx_file=ROOT/"catchup-index.txt"
+        idx=int(idx_file.read_text().strip() or 0) if idx_file.exists() else 0
+        idx_file.write_text(str(idx+1),encoding="utf-8")
+    except Exception: pass
+
 def email_evidence():
     """Loop closure: evidence summary -> GitHub issue (owner gets email
     notification with body, XO reads via Gmail) with ntfy-email fallback.
@@ -308,18 +350,19 @@ def email_evidence():
         for name,base in [("STATUS.json",EVIDENCE_OUT),("MILESTONE-REPORT.md",REPO),("FEEDER-DECISION.md",REPO),("FEATURE-STATUS.md",REPO),("DECISION-NEEDED.md",ROOT),("PHASE-REPORT.md",ROOT)]:
             p=base/name
             if p.exists(): parts.append(f"\n===== {name} =====\n"+p.read_text(encoding="utf-8",errors="replace")[:6000])
-        body="@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+"".join(parts)
+        catchup,catchup_pending=catchup_section()
+        body="@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST "+datetime.datetime.now().isoformat(timespec="seconds")+"\n"+catchup+"".join(parts)
         h=hashlib.sha256(body.split("\n",1)[1].encode()).hexdigest()
         sent_file=ROOT/"evidence-email-hash.txt"
         if sent_file.exists() and sent_file.read_text().strip()==h: return "evidence deduped"
         ts_file=ROOT/"evidence-issue-last.txt"
-        urgent=any(k in body for k in ["DECISION-NEEDED","MILESTONE","FEEDER-DECISION"])
+        urgent=catchup_pending or any(k in body for k in ["DECISION-NEEDED","MILESTONE","FEEDER-DECISION"])
         if ts_file.exists():
             try:
                 last=float(ts_file.read_text().strip()); limit=600 if urgent else 3000
                 if time.time()-last<limit: return f"evidence digest throttled (<{limit//60}m, queued)"
             except Exception: pass
-        # Lane A v52: NO issue creation here. Owner-created issues never
+        # Lane A v53: NO issue creation here. Owner-created issues never
         # email and blocked the bot workflow dedupe. Write digest+log tail
         # into operator-evidence; bridge_publish pushes; github-actions bot
         # opens assigned issue (different actor -> email fires).
@@ -329,6 +372,7 @@ def email_evidence():
             if LOG.exists(): tail="\n===== ORCHESTRATOR LOG TAIL =====\n"+"\n".join(LOG.read_text(encoding="utf-8",errors="replace").splitlines()[-200:])
             (EVIDENCE_OUT/"DIGEST.md").write_text(body+tail,encoding="utf-8")
             sent_file.write_text(h,encoding="utf-8"); ts_file.write_text(str(time.time()),encoding="utf-8")
+            if catchup_pending: catchup_advance()
             log("BRIDGE digest written for bot workflow issue")
             return "evidence digest written (bot workflow will issue+assign)"
         except Exception as e:
@@ -864,8 +908,8 @@ def run_phase(phase_path, cycle=1):
     return run_phase(nxt_path, cycle=cycle+1)
 
 try:
-    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v52 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
-    print("="*70); print("SIGHTLINE OPERATOR v52 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
+    import ctypes; ctypes.windll.kernel32.SetConsoleTitleW("Sightline Operator v53 - RUNNING (close window = stop watching, operator keeps running only if launched hidden; use STOP file to stop)")
+    print("="*70); print("SIGHTLINE OPERATOR v53 RUNNING - this window is the live operator."); print("Leave it open to watch. Log: C:\\Sightline-Staff\\bridge\\orchestrator.log"); print("="*70,flush=True)
 except Exception: pass
 if __name__ == "__main__":
     try:
