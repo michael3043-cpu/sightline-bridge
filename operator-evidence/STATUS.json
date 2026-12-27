@@ -1,8 +1,8 @@
 {
   "operator": "v48",
-  "state": "self-updated",
-  "detail": "v51",
-  "ts": "2026-12-27T03:13:18",
+  "state": "phase-done",
+  "detail": "entering bridge loop",
+  "ts": "2026-12-27T03:13:29",
   "tasks_completed_total": 54,
   "packs_waiting": [
     "00-lead-gen19-20261227-030456.json"
