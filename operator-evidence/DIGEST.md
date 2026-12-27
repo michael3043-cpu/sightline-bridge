@@ -1,10 +1,10 @@
-@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:01:49
+@michael3043-cpu SIGHTLINE BRIDGE EVIDENCE DIGEST 2026-12-27T15:05:16
 
 ===== STATUS.json =====
 {
   "operator": "v61",
-  "ts": "2026-12-27T15:01:49",
-  "cycle": 4,
+  "ts": "2026-12-27T15:05:16",
+  "cycle": 5,
   "done": [
     "feature-status",
     "feeder-restore",
@@ -17,9 +17,9 @@
   ],
   "attempts": {
     "feeder-restore": 1,
-    "cargo-check": 12,
-    "backend-tests": 12,
-    "cargo-test-proof": 12,
+    "cargo-check": 15,
+    "backend-tests": 15,
+    "cargo-test-proof": 15,
     "frontend-import-ui": 1,
     "feature-status": 1
   },
@@ -27,7 +27,7 @@
 }
 
 ===== PHASE-REPORT.md =====
-# Sightline v61 cycle 4 2026-12-27T15:00:26
+# Sightline v61 cycle 5 2026-12-27T15:03:52
 Gates parked for human: feeder spending, credentials, live money, signing, merge
 
 - feeder-restore: SKIP already PASS 2026-12-27T14:47:26
@@ -115,6 +115,17 @@ stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -129,44 +140,33 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
 error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - backend-tests: FAIL attempt 2
 ```
-[]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": false, "detail": "find matched 0 times, need exactly 1"}]
 verify exit=101
 stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -181,44 +181,33 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 36 | ...w, db::records_import_apply, db::app_diagnostics])
    |                                     ^^^^^^^^^^^^^^^ could not find `__cmd__app_diagnostics` in `db`
 
-error[E0277]: the trait bound `std::string::String: Borrow<&str>` is not satisfied
-  --> src\feeder.rs:39:38
-   |
-39 |             assert!(obj.contains_key(key), "missing expected key: {}", key);
-   |                         ------------ ^^^ the trait `Borrow<&str>` is not implemented for `std::string::String`
-   |                         |
-   |                         required by a bound introduced by this call
-   |
-help: the trait `Borrow<&_>` is not implemented for `std::string::String`
-      but trait `Borrow<_>` is implemented for it
-  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/alloc\src\str.rs:239:0
-   = help: for that trait implementation, expected `str`, found `&str`
-note: required by a bound in `serde_json::Map::<std::string::String, serde_json::Value>::contains_key`
-  --> C:\Users\micha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.157\src\map.rs:98:17
-   |
-48 | impl Map<String, Value> {
-...
-96 |     pub fn contains_key<Q>(&self, key: &Q) -> bool
-97 |     where
-98 |         String: Borrow<Q>,
-   |                 ^^^^^^^^^ required by this bound in `Map::<String, Value>::contains_key`
-
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-Some errors have detailed explanations: E0277, E0433.
-For more information about an error, try `rustc --explain E0277`.
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
 error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - backend-tests: FAIL attempt 3
 ```
-[{"step": "replace_exact", "file": "src-tauri/src/feeder.rs", "ok": true, "detail": "replaced exactly once"}]
+[{"step": "replace_exact", "file": "src-tauri/src/db.rs", "ok": false, "detail": "find matched 0 times, need exactly 1"}]
 verify exit=101
 stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -236,7 +225,9 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `sightline` (lib test) due to 2 previous errors
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - backend-tests: PARKED after 3 attempts, continuing to next task
@@ -247,6 +238,17 @@ stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -264,7 +266,9 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `sightline` (lib test) due to 2 previous errors
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 2
@@ -274,6 +278,17 @@ stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -291,7 +306,9 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `sightline` (lib test) due to 2 previous errors
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - cargo-test-proof: FAIL attempt 3
@@ -301,6 +318,17 @@ stdout:
 
 stderr:
    Compiling sightline v0.20.3 (C:\Users\micha\Documents\GitHub\sightline\src-tauri)
+error[E0428]: the name `test_import_apply_writes_records` is defined multiple times
+   --> src\db.rs:965:5
+    |
+755 |     fn test_import_apply_writes_records() {
+    |     ------------------------------------- previous definition of the value `test_import_apply_writes_records` here
+...
+965 |     fn test_import_apply_writes_records() {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `test_import_apply_writes_records` redefined here
+    |
+    = note: `test_import_apply_writes_records` must be defined only once in the value namespace of this module
+
 error[E0433]: cannot find `__tauri_command_name_app_diagnostics` in `db`
   --> src\lib.rs:36:25
    |
@@ -318,7 +346,9 @@ error[E0433]: cannot find `__cmd__app_diagnostics` in `db`
 For more information about this error, try `rustc --explain E0433`.
 error: could not compile `sightline` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `sightline` (lib test) due to 2 previous errors
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `sightline` (lib test) due to 3 previous errors
 
 ```
 - cargo-test-proof: PARKED after 3 attempts, continuing to next task
@@ -329,28 +359,6 @@ error: could not compile `sightline` (lib test) due to 2 previous errors
 Parked tasks (evidence above): backend-tests, cargo-check, cargo-test-proof
 
 ===== ORCHESTRATOR LOG TAIL =====
-2026-12-27T14:47:23 BRIDGE sync in-sync
-2026-12-27T14:47:25 BRIDGE push ok branch 'main' set up to track 'origin/main'.
-To https://github.com/michael3043-cpu/sightline-bridge.git
-   a60981f..4c6d555  HEAD -> main | evidence digest throttled (<10m, queued)
-2026-12-27T14:47:25 BRIDGE restarting into updated operator
-2026-12-27T14:47:25 SIGHTLINE OPERATOR v60 RUNNING root= C:\Sightline-Staff\bridge repo= C:\Users\micha\Documents\GitHub\sightline
-2026-12-27T14:47:26 BRIDGE pull 0 Already up to date.
-2026-12-27T14:47:26 RUN feeder-restore attempt 1
-2026-12-27T14:47:26 VERDICT feeder-restore PASS attempt 1
-2026-12-27T14:47:26 PRODUCT commit branch '20b-truth' 1 ce-iter8.json
-	bridge-evidence-m1-scan.json
-	docs/
-	evidence/
-	m1-exit-criteria-pack.json
-	src-tauri/tests/
-	updater-gate-report.json
-
-no changes added to commit (use "git add" and/or "git commit -a")
-2026-12-27T14:47:26 RUN cargo-check attempt 1
-2026-12-27T14:47:34 VERDICT cargo-check FAIL attempt 1
-2026-12-27T14:47:34 RUN cargo-check attempt 2
-2026-12-27T14:47:35 VERDICT cargo-check FAIL attempt 2
 2026-12-27T14:47:35 RUN cargo-check attempt 3
 2026-12-27T14:47:36 VERDICT cargo-check FAIL attempt 3
 2026-12-27T14:47:36 RUN backend-tests attempt 1
@@ -449,3 +457,25 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 2026-12-27T15:01:48 VERDICT cargo-test-proof FAIL attempt 2
 2026-12-27T15:01:48 RUN cargo-test-proof attempt 3
 2026-12-27T15:01:49 VERDICT cargo-test-proof FAIL attempt 3
+2026-12-27T15:01:52 BRIDGE evidence push 0 To https://github.com/michael3043-cpu/sightline-bridge.git
+   f1500d1..2b3fc65  main -> main
+2026-12-27T15:01:52 idle, polling in 120 s
+2026-12-27T15:03:52 BRIDGE pull 0 Already up to date.
+2026-12-27T15:03:52 RUN cargo-check attempt 1
+2026-12-27T15:03:53 VERDICT cargo-check FAIL attempt 1
+2026-12-27T15:03:53 RUN cargo-check attempt 2
+2026-12-27T15:03:54 VERDICT cargo-check FAIL attempt 2
+2026-12-27T15:03:54 RUN cargo-check attempt 3
+2026-12-27T15:03:55 VERDICT cargo-check FAIL attempt 3
+2026-12-27T15:03:55 RUN backend-tests attempt 1
+2026-12-27T15:04:10 VERDICT backend-tests FAIL attempt 1
+2026-12-27T15:04:10 RUN backend-tests attempt 2
+2026-12-27T15:04:52 VERDICT backend-tests FAIL attempt 2
+2026-12-27T15:04:52 RUN backend-tests attempt 3
+2026-12-27T15:05:12 VERDICT backend-tests FAIL attempt 3
+2026-12-27T15:05:12 RUN cargo-test-proof attempt 1
+2026-12-27T15:05:13 VERDICT cargo-test-proof FAIL attempt 1
+2026-12-27T15:05:13 RUN cargo-test-proof attempt 2
+2026-12-27T15:05:15 VERDICT cargo-test-proof FAIL attempt 2
+2026-12-27T15:05:15 RUN cargo-test-proof attempt 3
+2026-12-27T15:05:16 VERDICT cargo-test-proof FAIL attempt 3
